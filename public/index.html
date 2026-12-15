@@ -37,7 +37,7 @@
   .q-head .tag { margin-bottom: 14px; }
   .q-head p { margin-top: 10px; }
   .grow { flex: 1; }
-  .footer { position: sticky; bottom: 0; padding-top: 18px; margin-top: 8px;
+  .footer { padding-top: 18px; margin-top: 8px;
     padding-bottom: calc(4px + env(safe-area-inset-bottom)); }
   .error { color: #B0003A; font-weight: 700; font-size: 15px; margin: 0 4px 12px; min-height: 0; }
   .error:empty { display: none; }
@@ -162,7 +162,7 @@
   <section class="screen" data-step="2">
     <div class="q-head">
       <span class="tag">Question 2</span>
-      <h2>Ta ville</h2>
+      <h2 id="villeTitle">Ta ville</h2>
       <p class="muted" id="villeSub">Pour savoir où poser mes valises.</p>
     </div>
     <div class="opts" id="villes" role="radiogroup" aria-label="Ville"></div>
@@ -171,7 +171,7 @@
         <input type="text" id="villeAutre" maxlength="60" placeholder="Ta ville" autocomplete="address-level2">
       </label>
     </div>
-    <div class="sub-label">Tu es&nbsp;: <span class="star" style="position:relative;width:20px;height:20px" data-star></span></div>
+    <div class="sub-label" id="statutLabel">Tu es&nbsp;: <span class="star" style="position:relative;width:20px;height:20px" data-star></span></div>
     <div class="seg" id="statut" role="radiogroup" aria-label="Tu es">
       <button type="button" role="radio" aria-checked="false" data-v="deja">Déjà cliente</button>
       <button type="button" role="radio" aria-checked="false" data-v="nouvelle">Nouvelle cliente</button>
@@ -292,8 +292,15 @@ async function init() {
   $('#villes').innerHTML = villes.map(v => optHtml(v, 'radio').replace('class="opt"', 'class="opt compact"')).join('');
   if (villes.length === 1) { // une seule ville : déjà sélectionnée
     state.ville = villes[0].id;
-    $('#villes .opt').setAttribute('aria-checked', 'true');
-    $('#villeSub').textContent = `Les rdv auront lieu à ${villes[0].titre}.`;
+    // l'écran 2 ne pose plus que « déjà cliente ou pas »
+    $('#villes').style.display = 'none'; $('#statutLabel').style.display = 'none';
+    $('#villeTitle').innerHTML = 'Tu es déjà cliente&nbsp;?';
+    $('#villeSub').textContent = 'Pour que je m\'organise au mieux.';
+    $('#statut').className = 'opts';
+    $('#statut').innerHTML = [
+      { id: 'deja', titre: 'Oui, déjà cliente', desc: 'Tu connais déjà mon travail' },
+      { id: 'nouvelle', titre: 'Non, nouvelle cliente', desc: 'Ce sera ta première fois' },
+    ].map(o => optHtml(o, 'radio')).join('');
   }
 
   toggleMulti($('#prestations'), 'prestations');
@@ -387,7 +394,8 @@ function renderThanks() {
   const ville = saved.ville === 'Autre' ? saved.villeAutre.trim() : saved.ville;
   const rows = [
     ['Envie de', t(CFG.prestations, saved.prestations)],
-    ['Ville', `${ville} · ${saved.statut === 'deja' ? 'Déjà cliente' : 'Nouvelle cliente'}`],
+    [CFG.villes.length === 1 && !CFG.villeAutre ? 'Tu es' : 'Ville',
+      `${CFG.villes.length === 1 && !CFG.villeAutre ? '' : ville + ' · '}${saved.statut === 'deja' ? 'Déjà cliente' : 'Nouvelle cliente'}`],
     ['Dispos', t(CFG.dispos, saved.dispos)],
     ['Contact', saved.telephone.trim()],
   ];

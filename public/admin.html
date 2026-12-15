@@ -97,7 +97,7 @@
 
     <div class="grid">
       <div class="card wide"><h3>Par prestation</h3><div id="byPresta"></div></div>
-      <div class="card"><h3>Par ville</h3><div id="byVille"></div></div>
+      <div class="card" id="villeCard"><h3>Par ville</h3><div id="byVille"></div></div>
       <div class="card"><h3>Par dispo</h3><div id="byDispo"></div></div>
     </div>
 
@@ -153,6 +153,7 @@ function render() {
 
   const villes = {};
   rows.forEach(r => { const v = r.ville.trim(); const k = Object.keys(villes).find(x => x.toLowerCase() === v.toLowerCase()) || v; villes[k] = (villes[k] || 0) + 1; });
+  $('#villeCard').style.display = C.villes.length === 1 && !C.villeAutre ? 'none' : '';
   bars($('#byVille'), Object.entries(villes).sort((a, b) => b[1] - a[1]), total);
   renderPeople();
 }

@@ -12,7 +12,7 @@ services:
       - key: NODE_ENV
         value: production
       - key: STUDIO_NAME
-        value: "[NOM DU STUDIO]"
+        value: "NSGLOWLASH"
       - key: INSTAGRAM
         value: "ton_insta"
       - key: VILLES
