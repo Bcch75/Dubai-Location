@@ -14,7 +14,7 @@ const IS_PROD = process.env.NODE_ENV === 'production';
 if (!ADMIN_PASSWORD) console.warn('⚠  ADMIN_PASSWORD non défini : la page /admin est désactivée.');
 
 // ── Utilitaires ────────────────────────────────────────────────
-const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon' };
+const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.ico': 'image/x-icon' };
 
 function send(res, status, body, type = 'application/json; charset=utf-8', extra = {}) {
   const data = typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body);
@@ -140,7 +140,7 @@ async function main() {
       if (req.method === 'GET' && p === '/admin') return sendFile(res, 'admin.html', { 'X-Robots-Tag': 'noindex', 'Cache-Control': 'no-store' });
       if (req.method === 'GET' && p === '/supprimer') return sendFile(res, 'supprimer.html', { 'X-Robots-Tag': 'noindex' });
       if (req.method === 'GET' && p === '/confidentialite') return sendFile(res, 'confidentialite.html');
-      if (req.method === 'GET' && /^\/(style\.css|star\.svg|favicon\.svg)$/.test(p)) return sendFile(res, p.slice(1), { 'Cache-Control': 'public, max-age=3600' });
+      if (req.method === 'GET' && /^\/(style\.css|star\.svg|favicon\.svg|fond\.jpg)$/.test(p)) return sendFile(res, p.slice(1), { 'Cache-Control': 'public, max-age=3600' });
       if (req.method === 'GET' && p === '/robots.txt') return send(res, 200, 'User-agent: *\nDisallow: /admin\nDisallow: /supprimer\n', 'text/plain');
 
       // API publique

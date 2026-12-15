@@ -26,7 +26,8 @@ body {
 }
 
 /* Taches floues en arrière-plan */
-.blobs { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.blobs { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; background: #fff url(/fond.jpg) center top / cover no-repeat; }
+.blobs .blob { display: none; }
 .blob { position: absolute; border-radius: 50%; filter: blur(80px); }
 .blob.b1 { width: 340px; height: 340px; background: var(--blob-pink); top: -110px; right: -120px; opacity: .9; }
 .blob.b2 { width: 300px; height: 300px; background: var(--blob-pink); bottom: -90px; left: -130px; opacity: .75; }
