@@ -16,17 +16,15 @@ module.exports = {
 
   // Prestations proposées à l'écran 1  [AJUSTER LA LISTE]
   prestations: [
-    { id: 'cil-a-cil', titre: 'Extensions cil à cil', desc: 'Naturel, effet mascara' },
-    { id: 'volume-russe', titre: 'Volume russe', desc: 'Regard intense' },
-    { id: 'mixte', titre: 'Mixte', desc: 'Le meilleur des deux' },
-    { id: 'remplissage', titre: 'Remplissage', desc: 'On remet tout à niveau' },
-    { id: 'brow-lift', titre: 'Brow lift', desc: 'Sourcils disciplinés' },
-    { id: 'rehaussement', titre: 'Rehaussement de cils', desc: 'Tes cils, en mieux' },
+    { id: 'extension-cils', titre: 'Extension de cils' },
+    { id: 'lash-lift', titre: 'Lash lift' },
+    { id: 'brow-lift', titre: 'Brow lift' },
+    { id: 'taches-rousseur', titre: 'Taches de rousseur' },
   ],
 
   // Disponibilités (écran 3)
   dispos: [
-    { id: 'semaine', titre: 'En semaine', desc: 'Du lundi au vendredi' },
-    { id: 'week-end', titre: 'Le week-end', desc: 'Samedi ou dimanche' },
+    { id: 'semaine', titre: 'En semaine' },
+    { id: 'week-end', titre: 'Le week-end' },
   ],
 };

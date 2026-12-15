@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#FFD9EA">
+<meta name="theme-color" content="#EDF2F9">
 <title>Je reviens en France ? Liste d'attente</title>
 <meta name="description" content="Pré-inscription pour un rendez-vous cils & sourcils lors de mon passage en France.">
 <meta property="og:title" content="JE REVIENS EN FRANCE ?">
@@ -73,12 +73,15 @@
   .select { appearance: none; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px;
     font: inherit; font-size: 16px; color: var(--ink); text-align: left; cursor: pointer;
     background: var(--card); border: 1.5px solid var(--ink); border-radius: 16px; padding: 11px 14px; box-shadow: 0 2px 0 var(--ink); }
-  .select .ph { color: rgba(26,10,18,.38); }
+  .select .ph { color: rgba(17,17,20,.38); }
   .select svg { width: 18px; height: 18px; flex: none; transition: transform .2s; }
   .select[aria-expanded="true"] svg { transform: rotate(180deg); }
   .dropdown { margin-top: 8px; background: var(--card); border: 1.5px solid var(--ink); border-radius: 16px; padding: 6px; display: grid; gap: 4px; box-shadow: 0 2px 0 var(--ink); }
   .dropdown[hidden] { display: none; }
-  .dropdown .opt { box-shadow: none; border: 0; border-radius: 12px; padding: 9px 10px; }
+  .dropdown .opt { box-shadow: none; border: 0; border-radius: 10px; padding: 8px 10px; }
+  .dropdown .opt b { font-family: var(--body); font-weight: 500; font-size: 15px; letter-spacing: 0; }
+  .dropdown .tick { width: 20px; height: 20px; border-width: 1.5px; }
+  .dropdown .tick svg { width: 11px; height: 11px; }
   .dropdown .opt:active { transform: none; }
 
   /* Case à cocher consentement */
@@ -110,11 +113,11 @@
   .thanks h2 { font-size: clamp(26px, 7.8vw, 33px); text-transform: uppercase; }
   .recap { margin-top: 22px; padding: 6px 18px; }
   .recap dl { margin: 0; }
-  .recap div { padding: 12px 0; border-bottom: 2px dashed rgba(26,10,18,.18); }
+  .recap div { padding: 12px 0; border-bottom: 2px dashed rgba(17,17,20,.18); }
   .recap div:last-child { border-bottom: 0; }
   .recap dt { font-family: var(--display); font-weight: 800; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
   .recap dd { margin: 4px 0 0; font-weight: 700; }
-  .note { margin-top: 18px; padding: 14px 16px; background: var(--blob-yellow); border: 2px solid var(--ink); border-radius: 18px; font-weight: 500; }
+  .note { margin-top: 18px; padding: 10px 10px; background: #E1EBFA; border: 1.5px solid var(--ink); border-radius: 16px; font-weight: 500; font-size: clamp(11.5px, 3.15vw, 13.5px); line-height: 1.4; letter-spacing: -.01em; }
   .actions { display: grid; gap: 14px; margin-top: 22px; }
   .links { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 22px; font-size: 14px; }
   .links a { color: var(--ink); font-weight: 700; }
@@ -152,7 +155,7 @@
         <span class="tag" data-studio>[NOM DU STUDIO]</span>
         <span class="tag pink">Liste d'attente</span>
       </div>
-      <p class="lead">Tu aimerais un rendez-vous lors de mon passage en France&nbsp;? Inscris-toi.</p>
+      <p class="lead">Tu aimerais prendre rendez-vous lors de mon prochain passage en France&nbsp;? Inscris-toi&nbsp;!</p>
     </div>
     <div class="footer">
       <button class="btn" type="button" data-next>Je m'inscris</button>
@@ -214,7 +217,7 @@
       </label>
       <div class="field"><span>Prestation(s)</span>
         <button type="button" class="select" id="prestaBtn" aria-expanded="false" aria-controls="prestations">
-          <span id="prestaLabel" class="ph">Choisis ta ou tes prestations</span>
+          <span id="prestaLabel" class="ph">Choisis ta prestation</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
         </button>
         <div class="dropdown" id="prestations" role="group" aria-label="Prestations" hidden></div>
@@ -225,7 +228,7 @@
       <label class="hp" aria-hidden="true">Site web <input type="text" id="website" tabindex="-1" autocomplete="off"></label>
       <label class="consent">
         <input type="checkbox" id="consent" required>
-        <span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#1A0A12" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+        <span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#111114" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
         <span class="txt">J'accepte d'être recontactée par <b data-studio>[NOM DU STUDIO]</b> au sujet de son retour en France. Mes infos ne servent qu'à ça.</span>
       </label>
       <p class="small muted" style="margin:12px 0 0 42px"><a href="/confidentialite" style="color:inherit">Comment mes infos sont utilisées</a></p>
@@ -243,7 +246,7 @@
       <h2 style="margin-top:16px">C'est noté, <span id="thxName"></span>&nbsp;!</h2>
     </div>
     <div class="card recap"><dl id="recap"></dl></div>
-    <p class="note">Ce n'est pas encore une réservation, je te recontacte dès que mes dates sont fixées.</p>
+    <p class="note">Ceci n'est pas une réservation, je te recontacte dès que mes dates de retour sont fixées.</p>
     <div class="actions">
       <button class="btn" type="button" id="share">Partager à une copine</button>
       <a class="btn white" id="insta" href="#" target="_blank" rel="noopener"><span>Suivre @<span data-insta>ton_insta</span></span></a>
@@ -257,7 +260,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".35" stop-color="#C9C6D3"/><stop offset=".55" stop-color="#7E7A8C"/><stop offset=".75" stop-color="#E9E7F0"/><stop offset="1" stop-color="#9C98AA"/></linearGradient></defs><path d="M12 0C12.9 7.6 16.4 11.1 24 12C16.4 12.9 12.9 16.4 12 24C11.1 16.4 7.6 12.9 0 12C7.6 11.1 11.1 7.6 12 0Z" fill="url(#cg)" stroke="#1A0A12" stroke-width=".9" stroke-linejoin="round"/><path d="M12 3.5C12.5 8 13.6 10 16 11" stroke="#fff" stroke-width="1.1" stroke-linecap="round" fill="none" opacity=".9"/></svg>';
+const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".35" stop-color="#C9C6D3"/><stop offset=".55" stop-color="#7E7A8C"/><stop offset=".75" stop-color="#E9E7F0"/><stop offset="1" stop-color="#9C98AA"/></linearGradient></defs><path d="M12 0C12.9 7.6 16.4 11.1 24 12C16.4 12.9 12.9 16.4 12 24C11.1 16.4 7.6 12.9 0 12C7.6 11.1 11.1 7.6 12 0Z" fill="url(#cg)" stroke="#111114" stroke-width=".9" stroke-linejoin="round"/><path d="M12 3.5C12.5 8 13.6 10 16 11" stroke="#fff" stroke-width="1.1" stroke-linecap="round" fill="none" opacity=".9"/></svg>';
 const TICK = '<span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>';
 document.querySelectorAll('[data-star]').forEach(s => s.innerHTML = STAR);
 
@@ -351,7 +354,7 @@ function validate() {
   [2, 3].forEach(n => $(`[data-step="${n}"] [data-next]`).disabled = !ok[n]);
   $('#submit').disabled = !ok[4];
   const pl = $('#prestaLabel'), sel = CFG.prestations.filter(p => state.prestations.includes(p.id)).map(p => p.titre);
-  pl.textContent = sel.length ? sel.join(', ') : 'Choisis ta ou tes prestations'; pl.classList.toggle('ph', !sel.length);
+  pl.textContent = sel.length ? sel.join(', ') : 'Choisis ta prestation'; pl.classList.toggle('ph', !sel.length);
   return ok;
 }
 

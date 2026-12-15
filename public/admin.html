@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#FFD9EA">
+<meta name="theme-color" content="#EDF2F9">
 <title>Admin · Liste d'attente</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,7 +38,7 @@
   .bar-top b { font-weight: 700; }
   .bar-top span { font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
   .bar-top span strong { color: var(--ink); }
-  .track { height: 14px; border-radius: 99px; background: #FFF0F6; border: 2px solid var(--ink); overflow: hidden; }
+  .track { height: 14px; border-radius: 99px; background: #EEF3FB; border: 2px solid var(--ink); overflow: hidden; }
   .fill { height: 100%; background: var(--pink); border-right: 2px solid var(--ink); min-width: 0; }
   .fill.zero { border-right: 0; }
   .empty { color: var(--muted); font-size: 14.5px; }
@@ -55,10 +55,10 @@
   .person .contact a { color: var(--ink); }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
   .chip { font-size: 12.5px; font-weight: 700; padding: 3px 10px; border-radius: 99px; border: 1.5px solid var(--ink); background: #fff; }
-  .chip.p { background: #FFE3EF; }
-  .chip.v { background: var(--blob-yellow); }
+  .chip.p { background: #DCE8F8; }
+  .chip.v { background: #fff; }
   .chip.c { background: var(--ink); color: #fff; }
-  .person .msg { margin-top: 10px; font-size: 14.5px; background: #FFF7FA; border-radius: 12px; padding: 8px 12px; }
+  .person .msg { margin-top: 10px; font-size: 14.5px; background: #F3F6FB; border-radius: 12px; padding: 8px 12px; }
   .person .del { appearance: none; background: none; border: 0; color: var(--muted); font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; padding: 0; margin-top: 10px; }
   .foot { margin-top: 26px; font-size: 13px; color: var(--muted); text-align: center; }
 </style>
@@ -114,7 +114,7 @@
 </main>
 
 <script>
-const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".35" stop-color="#C9C6D3"/><stop offset=".55" stop-color="#7E7A8C"/><stop offset=".75" stop-color="#E9E7F0"/><stop offset="1" stop-color="#9C98AA"/></linearGradient></defs><path d="M12 0C12.9 7.6 16.4 11.1 24 12C16.4 12.9 12.9 16.4 12 24C11.1 16.4 7.6 12.9 0 12C7.6 11.1 11.1 7.6 12 0Z" fill="url(#cg)" stroke="#1A0A12" stroke-width=".9" stroke-linejoin="round"/><path d="M12 3.5C12.5 8 13.6 10 16 11" stroke="#fff" stroke-width="1.1" stroke-linecap="round" fill="none" opacity=".9"/></svg>';
+const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".35" stop-color="#C9C6D3"/><stop offset=".55" stop-color="#7E7A8C"/><stop offset=".75" stop-color="#E9E7F0"/><stop offset="1" stop-color="#9C98AA"/></linearGradient></defs><path d="M12 0C12.9 7.6 16.4 11.1 24 12C16.4 12.9 12.9 16.4 12 24C11.1 16.4 7.6 12.9 0 12C7.6 11.1 11.1 7.6 12 0Z" fill="url(#cg)" stroke="#111114" stroke-width=".9" stroke-linejoin="round"/><path d="M12 3.5C12.5 8 13.6 10 16 11" stroke="#fff" stroke-width="1.1" stroke-linecap="round" fill="none" opacity=".9"/></svg>';
 document.querySelectorAll('[data-star]').forEach(s => s.innerHTML = STAR);
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
