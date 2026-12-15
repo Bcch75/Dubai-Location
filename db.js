@@ -4,6 +4,9 @@ const path = require('node:path');
 const fs = require('node:fs');
 
 const COLS = `prenom, telephone, telephone_norm, instagram, prestations, ville, statut_cliente, dispos, message, delete_token`;
+// Même numéro : on remplace l'ancienne inscription par la nouvelle (pas de doublon, pas d'erreur).
+const UPSERT = 'ON CONFLICT (telephone_norm) DO UPDATE SET ' +
+  COLS.split(',').map(c => c.trim()).filter(c => c !== 'telephone_norm').map(c => `${c} = excluded.${c}`).join(', ');
 
 function rowOut(r) {
   return {
@@ -37,7 +40,7 @@ async function createPg(url) {
     async insert(i) {
       try {
         const r = await pool.query(
-          `INSERT INTO inscriptions (${COLS}) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) RETURNING id, created_at`, vals(i));
+          `INSERT INTO inscriptions (${COLS}) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) ${UPSERT}, created_at = now() RETURNING id, created_at`, vals(i));
         return r.rows[0];
       } catch (e) {
         if (e.code === '23505') { const err = new Error('duplicate'); err.duplicate = true; throw err; }
@@ -63,7 +66,7 @@ function createSqlite(file) {
     prenom TEXT NOT NULL, telephone TEXT NOT NULL, telephone_norm TEXT NOT NULL UNIQUE,
     instagram TEXT, prestations TEXT NOT NULL, ville TEXT NOT NULL, statut_cliente TEXT NOT NULL,
     dispos TEXT NOT NULL, message TEXT, delete_token TEXT NOT NULL UNIQUE)`);
-  const ins = db.prepare(`INSERT INTO inscriptions (${COLS}) VALUES (?,?,?,?,?,?,?,?,?,?) RETURNING id, created_at`);
+  const ins = db.prepare(`INSERT INTO inscriptions (${COLS}) VALUES (?,?,?,?,?,?,?,?,?,?) ${UPSERT}, created_at = strftime('%Y-%m-%dT%H:%M:%fZ','now') RETURNING id, created_at`);
   return {
     kind: 'sqlite',
     async insert(i) {

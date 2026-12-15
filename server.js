@@ -148,7 +148,7 @@ async function main() {
       if (req.method === 'GET' && p === '/api/config') return send(res, 200, config);
 
       if (req.method === 'POST' && p === '/api/inscription') {
-        if (limited(req, 'ins', 10, 10 * 60 * 1000)) return send(res, 429, { error: 'Trop de tentatives, réessaie dans quelques minutes.' });
+        if (limited(req, 'ins', 30, 10 * 60 * 1000)) return send(res, 429, { error: 'Trop de tentatives, réessaie dans quelques minutes.' });
         const body = await readJson(req);
         if (body.website) return send(res, 200, { ok: true, token: '' }); // pot de miel anti-robots
         const { errors, data } = validate(body);
