@@ -89,9 +89,9 @@ p { margin: 0; }
 .card { background: var(--card); border: 2px solid var(--ink); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px; }
 
 /* Champs */
-label.field { display: block; margin-bottom: 16px; }
-label.field > span { display: block; font-weight: 700; margin: 0 0 6px 4px; font-size: 15px; }
-label.field > span em { font-style: normal; font-weight: 500; color: var(--muted); }
+.field { display: block; margin-bottom: 16px; }
+.field > span { display: block; font-weight: 700; margin: 0 0 6px 4px; font-size: 15px; }
+.field > span em { font-style: normal; font-weight: 500; color: var(--muted); }
 input[type=text], input[type=tel], input[type=password], textarea {
   width: 100%; font: inherit; font-size: 16px; color: var(--ink);
   background: var(--card); border: 1.5px solid var(--ink); border-radius: 16px;

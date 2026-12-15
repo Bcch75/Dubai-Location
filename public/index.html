@@ -20,7 +20,7 @@
   /* En-tête : retour + progression */
   .top { display: flex; align-items: center; gap: 14px; height: 44px; margin-bottom: 18px; }
   .top.hidden { visibility: hidden; }
-  .progress { flex: 1; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .progress { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
   .progress i { height: 8px; border-radius: 99px; background: rgba(255,255,255,.75); border: 1.5px solid var(--ink); }
   .progress i.on { background: var(--pink); }
   .round.ghost { visibility: hidden; }
@@ -68,6 +68,18 @@
   .seg button[aria-checked="true"] { background: var(--ink); color: #fff; }
   .autre-wrap { margin-top: 12px; display: none; }
   .autre-wrap.show { display: block; }
+
+  /* Menu prestations */
+  .select { appearance: none; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    font: inherit; font-size: 16px; color: var(--ink); text-align: left; cursor: pointer;
+    background: var(--card); border: 1.5px solid var(--ink); border-radius: 16px; padding: 11px 14px; box-shadow: 0 2px 0 var(--ink); }
+  .select .ph { color: rgba(26,10,18,.38); }
+  .select svg { width: 18px; height: 18px; flex: none; transition: transform .2s; }
+  .select[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .dropdown { margin-top: 8px; background: var(--card); border: 1.5px solid var(--ink); border-radius: 16px; padding: 6px; display: grid; gap: 4px; box-shadow: 0 2px 0 var(--ink); }
+  .dropdown[hidden] { display: none; }
+  .dropdown .opt { box-shadow: none; border: 0; border-radius: 12px; padding: 9px 10px; }
+  .dropdown .opt:active { transform: none; }
 
   /* Case à cocher consentement */
   .consent { display: flex; gap: 14px; align-items: flex-start; cursor: pointer; margin-top: 6px; }
@@ -125,8 +137,8 @@
     <button class="round" id="back" type="button" aria-label="Retour">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
     </button>
-    <div class="progress" id="progress" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-label="Progression">
-      <i></i><i></i><i></i><i></i><i></i>
+    <div class="progress" id="progress" role="progressbar" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" aria-label="Progression">
+      <i></i><i></i><i></i><i></i>
     </div>
   </header>
 
@@ -134,13 +146,12 @@
   <section class="screen active" data-step="0">
     <div class="hero">
       <span class="star" style="top:2%;right:6%;width:44px;height:44px" data-star></span>
-      <span class="star" style="top:22%;left:56%;width:20px;height:20px;animation-delay:.9s" data-star></span>
+      <span class="star" style="top:150px;right:12%;width:20px;height:20px;animation-delay:.9s" data-star></span>
       <span class="star" style="bottom:8%;right:4%;width:30px;height:30px;animation-delay:1.6s" data-star></span>
       <div class="tags">
         <span class="tag" data-studio>[NOM DU STUDIO]</span>
         <span class="tag pink">Liste d'attente</span>
       </div>
-      <h1><span class="b b1">Je reviens</span><span class="row2"><span class="b b2">en France&nbsp;?</span></span></h1>
       <p class="lead">Tu aimerais un rendez-vous lors de mon passage en France&nbsp;? Inscris-toi.</p>
     </div>
     <div class="footer">
@@ -149,22 +160,11 @@
     </div>
   </section>
 
-  <!-- 1. Prestations -->
-  <section class="screen" data-step="1">
-    <div class="q-head">
-      <span class="tag">Question 1</span>
-      <h2>Qu'est-ce qui te fait envie&nbsp;?</h2>
-      <p class="muted">Plusieurs choix possibles.</p>
-    </div>
-    <div class="opts" id="prestations" role="group" aria-label="Prestations"></div>
-    <div class="grow"></div>
-    <div class="footer"><p class="error" data-error></p><button class="btn" type="button" data-next disabled>Continuer</button></div>
-  </section>
 
   <!-- 2. Ville -->
   <section class="screen" data-step="2">
     <div class="q-head">
-      <span class="tag">Question 2</span>
+      <span class="tag">Question 1</span>
       <h2 id="villeTitle">Ta ville</h2>
       <p class="muted" id="villeSub">Pour savoir où poser mes valises.</p>
     </div>
@@ -186,13 +186,13 @@
   <!-- 3. Dispos -->
   <section class="screen" data-step="3">
     <div class="q-head">
-      <span class="tag">Question 3</span>
+      <span class="tag">Question 2</span>
       <h2>Tu préfères que je revienne quand&nbsp;?</h2>
       <p class="muted">Tu peux cocher les deux.</p>
     </div>
     <div class="opts" id="dispos" role="group" aria-label="Disponibilités"></div>
     <label class="field" style="margin-top:22px"><span>Un petit mot <em>(facultatif)</em></span>
-      <textarea id="message" maxlength="500" placeholder="Ex : dispo surtout fin du mois, ou une question…"></textarea>
+      <textarea id="message" maxlength="500"></textarea>
     </label>
     <div class="grow"></div>
     <div class="footer"><p class="error" data-error></p><button class="btn" type="button" data-next disabled>Continuer</button></div>
@@ -212,6 +212,13 @@
       <label class="field"><span>Téléphone / WhatsApp</span>
         <input type="tel" id="telephone" maxlength="30" autocomplete="tel" inputmode="tel" required placeholder="06 12 34 56 78">
       </label>
+      <div class="field"><span>Prestation(s)</span>
+        <button type="button" class="select" id="prestaBtn" aria-expanded="false" aria-controls="prestations">
+          <span id="prestaLabel" class="ph">Choisis ta ou tes prestations</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="dropdown" id="prestations" role="group" aria-label="Prestations" hidden></div>
+      </div>
       <label class="field"><span>Instagram <em>(facultatif)</em></span>
         <input type="text" id="instagram" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="@nsglowlash">
       </label>
@@ -258,6 +265,8 @@ const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const state = { prestations: [], ville: '', villeAutre: '', statut: '', dispos: [], message: '' };
 let CFG = null, step = 0, saved = null;
+const ORDER = [0, 2, 3, 4, 5]; // l'écran 1 est devenu un menu dans « Tes infos »
+const nextOf = n => ORDER[ORDER.indexOf(n) + 1];
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -319,7 +328,11 @@ async function init() {
   ['#prenom', '#telephone', '#consent'].forEach(s => $(s).addEventListener('input', validate));
   $('#consent').addEventListener('change', validate);
 
-  $$('[data-next]').forEach(b => b.addEventListener('click', () => go(step + 1)));
+  $$('[data-next]').forEach(b => b.addEventListener('click', () => go(nextOf(step))));
+  $('#prestaBtn').addEventListener('click', () => {
+    const open = $('#prestations').hidden;
+    $('#prestations').hidden = !open; $('#prestaBtn').setAttribute('aria-expanded', open);
+  });
   $('#back').addEventListener('click', () => history.back());
   $('#form').addEventListener('submit', submit);
   $('#share').addEventListener('click', share);
@@ -331,13 +344,14 @@ function phoneOk(v) { const d = v.replace(/\D/g, ''); return d.length >= 9 && d.
 
 function validate() {
   const ok = {
-    1: state.prestations.length > 0,
     2: !!state.statut && (state.ville === 'Autre' ? state.villeAutre.trim().length > 1 : !!state.ville),
     3: state.dispos.length > 0,
-    4: $('#prenom').value.trim().length > 0 && phoneOk($('#telephone').value) && $('#consent').checked,
+    4: state.prestations.length > 0 && $('#prenom').value.trim().length > 0 && phoneOk($('#telephone').value) && $('#consent').checked,
   };
-  [1, 2, 3].forEach(n => $(`[data-step="${n}"] [data-next]`).disabled = !ok[n]);
+  [2, 3].forEach(n => $(`[data-step="${n}"] [data-next]`).disabled = !ok[n]);
   $('#submit').disabled = !ok[4];
+  const pl = $('#prestaLabel'), sel = CFG.prestations.filter(p => state.prestations.includes(p.id)).map(p => p.titre);
+  pl.textContent = sel.length ? sel.join(', ') : 'Choisis ta ou tes prestations'; pl.classList.toggle('ph', !sel.length);
   return ok;
 }
 
@@ -358,8 +372,9 @@ function show(n, isBack) {
   el.classList.add('active');
   $('#top').classList.toggle('hidden', n === 0);
   $('#back').classList.toggle('ghost', n === 5);
-  $$('#progress i').forEach((i, k) => i.classList.toggle('on', k < n));
-  $('#progress').setAttribute('aria-valuenow', n);
+  const idx = ORDER.indexOf(n);
+  $$('#progress i').forEach((i, k) => i.classList.toggle('on', k < idx));
+  $('#progress').setAttribute('aria-valuenow', idx);
   window.scrollTo(0, 0);
   const h = el.querySelector('h1, h2'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
 }
