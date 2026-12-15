@@ -11,8 +11,8 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=3">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=4">
 <style>
   .app { max-width: 460px; margin: 0 auto; min-height: 100dvh; display: flex; flex-direction: column;
     padding: calc(14px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom)); position: relative; }
@@ -50,7 +50,7 @@
     box-shadow: var(--shadow); padding: 11px 14px 11px 16px; cursor: pointer;
     transition: background .15s, color .15s, transform .08s, box-shadow .08s; }
   .opt:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
-  .opt b { display: block; font-family: var(--display); font-weight: 800; font-size: 14.5px; line-height: 1.15; letter-spacing: -.01em; }
+  .opt b { display: block; font-family: var(--display); font-weight: 600; font-size: 14.5px; line-height: 1.15; letter-spacing: -.01em; }
   .opt small { display: block; font-size: 13px; margin-top: 2px; opacity: .7; }
   .tick { flex: none; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--card);
     display: grid; place-items: center; transition: background .15s; }
@@ -60,7 +60,7 @@
   .opt[aria-pressed="true"] .tick svg, .opt[aria-checked="true"] .tick svg { opacity: 1; }
   .opt.compact { padding-top: 12px; padding-bottom: 12px; }
 
-  .sub-label { font-family: var(--display); font-weight: 800; font-size: 16px; margin: 26px 0 12px; display: flex; align-items: center; gap: 10px; }
+  .sub-label { font-family: var(--display); font-weight: 600; font-size: 16px; margin: 26px 0 12px; display: flex; align-items: center; gap: 10px; }
   .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .seg button { appearance: none; font: inherit; font-weight: 700; font-size: 15px; color: var(--ink);
     background: var(--card); border: 1.5px solid var(--ink); border-radius: 999px; padding: 11px 10px;
@@ -115,7 +115,7 @@
   .recap dl { margin: 0; }
   .recap div { padding: 12px 0; border-bottom: 2px dashed rgba(17,17,20,.18); }
   .recap div:last-child { border-bottom: 0; }
-  .recap dt { font-family: var(--display); font-weight: 800; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .recap dt { font-family: var(--display); font-weight: 600; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
   .recap dd { margin: 4px 0 0; font-weight: 700; }
   .note { margin-top: 18px; padding: 10px 10px; background: #E1EBFA; border: 1.5px solid var(--ink); border-radius: 16px; font-weight: 500; font-size: clamp(11.5px, 3.15vw, 13.5px); line-height: 1.4; letter-spacing: -.01em; }
   .actions { display: grid; gap: 14px; margin-top: 22px; }

@@ -9,8 +9,8 @@
   --muted: rgba(26, 10, 18, .62);
   --radius: 22px;
   --shadow: 0 3px 0 var(--ink);
-  --display: 'Unbounded', system-ui, sans-serif;
-  --body: 'DM Sans', system-ui, sans-serif;
+  --display: 'Outfit', system-ui, sans-serif;
+  --body: 'Outfit', system-ui, sans-serif;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; }
@@ -45,9 +45,9 @@ body.home .blobs .blob { display: none; }
 @media (prefers-reduced-motion: reduce) { .star { animation: none; } * { transition: none !important; } }
 
 /* Typo */
-h1, h2, .display { font-family: var(--display); font-weight: 800; line-height: .98; letter-spacing: -.02em; margin: 0; }
+h1, h2, .display { font-family: var(--display); font-weight: 600; line-height: 1.02; letter-spacing: -.035em; margin: 0; }
 h1 { font-size: clamp(36px, 11vw, 50px); text-transform: uppercase; }
-h2 { font-size: clamp(23px, 6.6vw, 28px); line-height: 1.04; }
+h2 { font-size: clamp(27px, 7.8vw, 33px); line-height: 1.04; }
 p { margin: 0; }
 .lead { font-size: 16.5px; line-height: 1.4; }
 .muted { color: var(--muted); }
@@ -70,7 +70,7 @@ p { margin: 0; }
   width: 100%; min-height: 40px; padding: 7px 18px;
   background: var(--pink); color: var(--ink);
   border: 1.5px solid var(--ink); border-radius: 999px; box-shadow: 0 2px 0 var(--ink);
-  font-family: var(--display); font-weight: 700; font-size: 13px; letter-spacing: .01em;
+  font-family: var(--display); font-weight: 600; font-size: 14px; letter-spacing: 0;
   text-decoration: none; cursor: pointer; transition: transform .08s, box-shadow .08s, opacity .15s;
 }
 .btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 0 0 var(--ink); }
