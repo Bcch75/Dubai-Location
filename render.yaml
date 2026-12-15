@@ -14,7 +14,7 @@ services:
       - key: STUDIO_NAME
         value: "NSGLOWLASH"
       - key: INSTAGRAM
-        value: "ton_insta"
+        value: "nsglowlash"
       - key: VILLES
         value: "Paris"
       - key: ADMIN_PASSWORD
