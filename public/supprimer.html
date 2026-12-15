@@ -2,14 +2,14 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#EDF2F9">
 <title>Supprimer mes infos</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=5">
+<link rel="stylesheet" href="/style.css?v=6">
 <style>
   .app { max-width: 460px; margin: 0 auto; min-height: 100dvh; padding: 40px 20px; display: flex; flex-direction: column; justify-content: center; gap: 20px; }
   h2 { text-transform: uppercase; }
@@ -17,7 +17,7 @@
   .actions { display: grid; gap: 12px; }
 </style>
 </head>
-<body>
+<body class="app-photo">
 <div class="blobs" aria-hidden="true"><div class="blob b1"></div><div class="blob b3"></div><div class="blob b2"></div></div>
 <main class="app">
   <div><span class="tag">Mes données</span></div>
@@ -54,5 +54,6 @@ document.getElementById('go')?.addEventListener('click', async e => {
   }
 });
 </script>
+<script>["gesturestart","gesturechange","gestureend"].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));</script>
 </body>
 </html>

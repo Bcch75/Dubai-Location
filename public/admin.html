@@ -2,14 +2,14 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#EDF2F9">
 <title>Admin · Liste d'attente</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=5">
+<link rel="stylesheet" href="/style.css?v=6">
 <style>
   .app { max-width: 760px; margin: 0 auto; padding: calc(24px + env(safe-area-inset-top)) 18px 50px; }
   .hidden { display: none !important; }
@@ -63,7 +63,7 @@
   .foot { margin-top: 26px; font-size: 13px; color: var(--muted); text-align: center; }
 </style>
 </head>
-<body>
+<body class="app-photo">
 <div class="blobs" aria-hidden="true"><div class="blob b1"></div><div class="blob b3"></div><div class="blob b2"></div></div>
 <main class="app">
 
@@ -201,5 +201,6 @@ $('#loginForm').addEventListener('submit', async e => {
 $('#logout').addEventListener('click', async () => { await fetch('/api/admin/logout', { method: 'POST' }); location.reload(); });
 load();
 </script>
+<script>["gesturestart","gesturechange","gestureend"].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));</script>
 </body>
 </html>
