@@ -106,6 +106,8 @@
   .hero h1 .row2 { display: flex; justify-content: flex-end; margin-top: 10px; }
   .hero h1 .b2 { background: var(--pink); transform: rotate(2deg); }
   .hero .lead { max-width: 330px; }
+  .hero .photo { display: block; width: 100%; height: auto; max-height: 42vh; object-fit: cover; object-position: center 30%;
+    border: 2px solid var(--ink); border-radius: 22px; box-shadow: var(--shadow); margin-bottom: 22px; transform: rotate(-1.5deg); background: #fff; }
   .hero .bubble { margin-top: 26px; display: flex; flex-direction: column; gap: 6px; }
   .meta { margin-top: 14px; text-align: center; font-size: 13.5px; color: var(--muted); }
 
@@ -149,13 +151,13 @@
   <section class="screen active" data-step="0">
     <div class="hero">
       <span class="star" style="top:2%;right:6%;width:44px;height:44px" data-star></span>
-      <span class="star" style="top:150px;right:12%;width:20px;height:20px;animation-delay:.9s" data-star></span>
-      <span class="star" style="bottom:8%;right:4%;width:30px;height:30px;animation-delay:1.6s" data-star></span>
+      <span class="star" style="top:96px;right:30%;width:20px;height:20px;animation-delay:.9s" data-star></span>
       <div class="tags">
         <span class="tag" data-studio>[NOM DU STUDIO]</span>
         <span class="tag pink">Liste d'attente</span>
       </div>
-      <p class="lead">Tu aimerais prendre rendez-vous lors de mon prochain passage en France&nbsp;? Inscris-toi&nbsp;!</p>
+      <img class="photo" src="/photo.jpg" alt="" width="800" height="730">
+      <p class="lead">Tu aimerais prendre rendez-vous lors de mon prochain passage en France&nbsp;? <span style="white-space:nowrap">Inscris-toi&nbsp;!</span></p>
     </div>
     <div class="footer">
       <button class="btn" type="button" data-next>Je m'inscris</button>
