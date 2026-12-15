@@ -1,0 +1,17 @@
+{
+  "name": "preinscription-retour-france",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Liste d'attente mobile pour mesurer la demande avant un retour en France.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "ADMIN_PASSWORD=test node server.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "pg": "^8.13.1"
+  }
+}

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFD9EA">
+<title>Supprimer mes infos</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<style>
+  .app { max-width: 460px; margin: 0 auto; min-height: 100dvh; padding: 40px 20px; display: flex; flex-direction: column; justify-content: center; gap: 20px; }
+  h2 { text-transform: uppercase; }
+  .card p + p { margin-top: 10px; }
+  .actions { display: grid; gap: 12px; }
+</style>
+</head>
+<body>
+<div class="blobs" aria-hidden="true"><div class="blob b1"></div><div class="blob b3"></div><div class="blob b2"></div></div>
+<main class="app">
+  <div><span class="tag">Mes données</span></div>
+  <h2 id="title">Supprimer mes infos&nbsp;?</h2>
+  <div class="card" id="msg">
+    <p>Ton prénom, ton numéro et tes réponses seront effacés définitivement de la liste d'attente.</p>
+    <p class="muted small">Tu ne seras pas recontactée pour le retour en France.</p>
+  </div>
+  <div class="actions" id="actions">
+    <button class="btn" id="go" type="button">Oui, supprimer mes infos</button>
+    <a class="btn white" href="/">Non, je reste sur la liste</a>
+  </div>
+</main>
+<script>
+const token = decodeURIComponent(location.hash.slice(1)) || (() => { try { return localStorage.getItem('inscription_token'); } catch { return null; } })();
+const msg = document.getElementById('msg'), actions = document.getElementById('actions'), title = document.getElementById('title');
+function done(t, html) { title.textContent = t; msg.innerHTML = html; actions.innerHTML = '<a class="btn white" href="/">Retour à l\'accueil</a>'; }
+if (!token) {
+  done('Lien introuvable', '<p>Je ne retrouve pas ton inscription depuis ce téléphone. Utilise le lien « Supprimer mes infos » de ta page de confirmation, ou écris-moi directement sur Instagram : je supprime tout à la main.</p>');
+}
+document.getElementById('go')?.addEventListener('click', async e => {
+  e.target.disabled = true;
+  try {
+    const r = await fetch('/api/supprimer', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token }) });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error);
+    try { localStorage.removeItem('inscription_token'); } catch {}
+    done('C\'est supprimé', j.deleted
+      ? '<p>Tes infos ont bien été effacées. Plus aucune trace de toi sur la liste.</p>'
+      : '<p>Il n\'y avait déjà plus rien à ton nom sur la liste.</p>');
+  } catch (x) {
+    e.target.disabled = false;
+    alert(x.message || 'Oups, réessaie dans un instant.');
+  }
+});
+</script>
+</body>
+</html>

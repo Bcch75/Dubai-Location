@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFD9EA">
+<title>Admin · Liste d'attente</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<style>
+  .app { max-width: 760px; margin: 0 auto; padding: calc(24px + env(safe-area-inset-top)) 18px 50px; }
+  .hidden { display: none !important; }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 22px; }
+
+  /* Connexion */
+  #login { min-height: 80dvh; display: flex; flex-direction: column; justify-content: center; max-width: 400px; margin: 0 auto; gap: 18px; }
+  #login h2 { text-transform: uppercase; }
+  .err { color: #B0003A; font-weight: 700; min-height: 1.4em; margin: 0 4px; }
+
+  /* Tableau de bord */
+  .total { position: relative; text-align: center; padding: 26px 18px 22px; }
+  .total .n { font-family: var(--display); font-weight: 800; font-size: clamp(76px, 24vw, 120px); line-height: .9; letter-spacing: -.04em; }
+  .total .l { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 15px; margin-top: 8px; }
+  .total .split { margin-top: 12px; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+  .total .split .tag { transform: rotate(-2deg); font-size: 11px; }
+  .total .split .tag + .tag { transform: rotate(2deg); }
+  .star { width: 34px; height: 34px; }
+
+  .grid { display: grid; gap: 16px; margin-top: 18px; }
+  @media (min-width: 680px) { .grid { grid-template-columns: 1fr 1fr; } .grid .wide { grid-column: 1 / -1; } }
+  .card h3 { font-family: var(--display); font-weight: 800; font-size: 15px; text-transform: uppercase; margin: 0 0 14px; letter-spacing: .01em; }
+  .bar-row { margin-bottom: 12px; }
+  .bar-row:last-child { margin-bottom: 0; }
+  .bar-top { display: flex; justify-content: space-between; gap: 10px; font-size: 14.5px; margin-bottom: 5px; }
+  .bar-top b { font-weight: 700; }
+  .bar-top span { font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+  .bar-top span strong { color: var(--ink); }
+  .track { height: 14px; border-radius: 99px; background: #FFF0F6; border: 2px solid var(--ink); overflow: hidden; }
+  .fill { height: 100%; background: var(--pink); border-right: 2px solid var(--ink); min-width: 0; }
+  .fill.zero { border-right: 0; }
+  .empty { color: var(--muted); font-size: 14.5px; }
+
+  .toolbar { display: flex; gap: 10px; align-items: center; margin: 30px 0 14px; flex-wrap: wrap; }
+  .toolbar h3 { font-family: var(--display); font-weight: 800; font-size: 20px; margin: 0; flex: 1; text-transform: uppercase; }
+  #search { max-width: 100%; }
+  .people { display: grid; gap: 12px; }
+  .person { padding: 14px 16px; }
+  .person .row1 { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+  .person .name { font-family: var(--display); font-weight: 800; font-size: 17px; }
+  .person .date { font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .person .contact { margin-top: 4px; font-weight: 700; display: flex; gap: 14px; flex-wrap: wrap; }
+  .person .contact a { color: var(--ink); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .chip { font-size: 12.5px; font-weight: 700; padding: 3px 10px; border-radius: 99px; border: 1.5px solid var(--ink); background: #fff; }
+  .chip.p { background: #FFE3EF; }
+  .chip.v { background: var(--blob-yellow); }
+  .chip.c { background: var(--ink); color: #fff; }
+  .person .msg { margin-top: 10px; font-size: 14.5px; background: #FFF7FA; border-radius: 12px; padding: 8px 12px; }
+  .person .del { appearance: none; background: none; border: 0; color: var(--muted); font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; padding: 0; margin-top: 10px; }
+  .foot { margin-top: 26px; font-size: 13px; color: var(--muted); text-align: center; }
+</style>
+</head>
+<body>
+<div class="blobs" aria-hidden="true"><div class="blob b1"></div><div class="blob b3"></div><div class="blob b2"></div></div>
+<main class="app">
+
+  <!-- Connexion -->
+  <section id="login" class="hidden">
+    <div><span class="tag">Admin</span></div>
+    <h2>Accès privé</h2>
+    <form id="loginForm" style="display:grid;gap:14px">
+      <label class="field" style="margin:0"><span>Mot de passe</span>
+        <input type="password" id="pw" autocomplete="current-password" required autofocus>
+      </label>
+      <p class="err" id="loginErr"></p>
+      <button class="btn" type="submit">Entrer</button>
+    </form>
+  </section>
+
+  <!-- Tableau de bord -->
+  <section id="dash" class="hidden">
+    <header>
+      <span class="tag" data-studio></span>
+      <button class="btn white small" id="logout" type="button">Déconnexion</button>
+    </header>
+
+    <div class="card total">
+      <span class="star" style="position:absolute;top:14px;right:16px" data-star></span>
+      <span class="star" style="position:absolute;top:22px;left:20px;width:20px;height:20px;animation-delay:1s" data-star></span>
+      <div class="n" id="total">0</div>
+      <div class="l" id="totalLabel">inscrites</div>
+      <div class="split" id="split"></div>
+    </div>
+
+    <div class="grid">
+      <div class="card wide"><h3>Par prestation</h3><div id="byPresta"></div></div>
+      <div class="card"><h3>Par ville</h3><div id="byVille"></div></div>
+      <div class="card"><h3>Par dispo</h3><div id="byDispo"></div></div>
+    </div>
+
+    <div class="toolbar">
+      <h3>Les inscrites</h3>
+      <a class="btn small" href="/api/admin/export.csv" download>Exporter en CSV</a>
+    </div>
+    <label class="field"><span class="hidden">Rechercher</span>
+      <input type="text" id="search" placeholder="Rechercher un prénom, une ville, un numéro…">
+    </label>
+    <div class="people" id="people"></div>
+    <p class="foot">Ces données servent uniquement à organiser le retour en France. Pense à tout effacer après le séjour.</p>
+  </section>
+</main>
+
+<script>
+const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".35" stop-color="#C9C6D3"/><stop offset=".55" stop-color="#7E7A8C"/><stop offset=".75" stop-color="#E9E7F0"/><stop offset="1" stop-color="#9C98AA"/></linearGradient></defs><path d="M12 0C12.9 7.6 16.4 11.1 24 12C16.4 12.9 12.9 16.4 12 24C11.1 16.4 7.6 12.9 0 12C7.6 11.1 11.1 7.6 12 0Z" fill="url(#cg)" stroke="#1A0A12" stroke-width=".9" stroke-linejoin="round"/><path d="M12 3.5C12.5 8 13.6 10 16 11" stroke="#fff" stroke-width="1.1" stroke-linecap="round" fill="none" opacity=".9"/></svg>';
+document.querySelectorAll('[data-star]').forEach(s => s.innerHTML = STAR);
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let DATA = null;
+
+async function load() {
+  const r = await fetch('/api/admin/inscriptions', { cache: 'no-store' });
+  if (r.status === 401) { $('#login').classList.remove('hidden'); $('#dash').classList.add('hidden'); return; }
+  DATA = await r.json();
+  $('#login').classList.add('hidden'); $('#dash').classList.remove('hidden');
+  render();
+}
+
+function bars(el, entries, total) {
+  if (!total) { el.innerHTML = '<p class="empty">Pas encore d\'inscrites.</p>'; return; }
+  const max = Math.max(1, ...entries.map(e => e[1]));
+  el.innerHTML = entries.map(([label, n]) => {
+    const pct = Math.round(n / total * 100);
+    return `<div class="bar-row"><div class="bar-top"><b>${esc(label)}</b><span><strong>${n}</strong> · ${pct}%</span></div>
+      <div class="track"><div class="fill ${n ? '' : 'zero'}" style="width:${n / max * 100}%"></div></div></div>`;
+  }).join('');
+}
+
+function render() {
+  const { config: C, rows } = DATA;
+  document.querySelectorAll('[data-studio]').forEach(e => e.textContent = C.studioName);
+  const total = rows.length;
+  $('#total').textContent = total;
+  $('#totalLabel').textContent = total > 1 ? 'inscrites' : 'inscrite';
+  const deja = rows.filter(r => r.statut_cliente === 'deja').length;
+  $('#split').innerHTML = total ? `<span class="tag">${deja} déjà cliente${deja > 1 ? 's' : ''}</span><span class="tag pink">${total - deja} nouvelle${total - deja > 1 ? 's' : ''}</span>` : '';
+
+  const count = (ids, key) => ids.map(([id, label]) => [label, rows.filter(r => r[key].includes(id)).length]);
+  bars($('#byPresta'), count(C.prestations.map(p => [p.id, p.titre]), 'prestations').sort((a, b) => b[1] - a[1]), total);
+  bars($('#byDispo'), count(C.dispos.map(p => [p.id, p.titre]), 'dispos').sort((a, b) => b[1] - a[1]), total);
+
+  const villes = {};
+  rows.forEach(r => { const v = r.ville.trim(); const k = Object.keys(villes).find(x => x.toLowerCase() === v.toLowerCase()) || v; villes[k] = (villes[k] || 0) + 1; });
+  bars($('#byVille'), Object.entries(villes).sort((a, b) => b[1] - a[1]), total);
+  renderPeople();
+}
+
+function renderPeople() {
+  const { config: C, rows } = DATA;
+  const pT = Object.fromEntries(C.prestations.map(p => [p.id, p.titre]));
+  const dT = Object.fromEntries(C.dispos.map(p => [p.id, p.titre]));
+  const q = $('#search').value.trim().toLowerCase();
+  const list = rows.filter(r => !q || [r.prenom, r.ville, r.telephone, r.instagram, r.message].join(' ').toLowerCase().includes(q));
+  if (!list.length) { $('#people').innerHTML = `<p class="empty">${rows.length ? 'Aucun résultat.' : 'La liste est vide pour l\'instant. Partage le lien en story !'}</p>`; return; }
+  $('#people').innerHTML = list.map(r => {
+    const d = new Date(r.created_at).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+    const wa = r.telephone.replace(/[^\d+]/g, '');
+    return `<article class="card person">
+      <div class="row1"><span class="name">${esc(r.prenom)}</span><span class="date">${esc(d)}</span></div>
+      <div class="contact"><a href="tel:${esc(wa)}">${esc(r.telephone)}</a>${r.instagram ? `<a href="https://instagram.com/${encodeURIComponent(r.instagram)}" target="_blank" rel="noopener">@${esc(r.instagram)}</a>` : ''}</div>
+      <div class="chips">
+        <span class="chip c">${r.statut_cliente === 'deja' ? 'Déjà cliente' : 'Nouvelle'}</span>
+        <span class="chip v">${esc(r.ville)}</span>
+        ${r.prestations.map(p => `<span class="chip p">${esc(pT[p] || p)}</span>`).join('')}
+        ${r.dispos.map(p => `<span class="chip">${esc(dT[p] || p)}</span>`).join('')}
+      </div>
+      ${r.message ? `<p class="msg">${esc(r.message)}</p>` : ''}
+      <button class="del" data-id="${r.id}" data-name="${esc(r.prenom)}">Supprimer</button>
+    </article>`;
+  }).join('');
+}
+
+$('#search').addEventListener('input', renderPeople);
+$('#people').addEventListener('click', async e => {
+  const b = e.target.closest('.del'); if (!b) return;
+  if (!confirm(`Supprimer définitivement ${b.dataset.name} de la liste ?`)) return;
+  await fetch('/api/admin/inscriptions/' + b.dataset.id, { method: 'DELETE' });
+  load();
+});
+$('#loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  $('#loginErr').textContent = '';
+  const r = await fetch('/api/admin/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: $('#pw').value }) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { $('#loginErr').textContent = j.error || 'Erreur.'; return; }
+  $('#pw').value = ''; load();
+});
+$('#logout').addEventListener('click', async () => { await fetch('/api/admin/logout', { method: 'POST' }); location.reload(); });
+load();
+</script>
+</body>
+</html>

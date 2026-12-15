@@ -1,0 +1,26 @@
+# Déploiement Render en un clic (Blueprint) : site + base PostgreSQL
+services:
+  - type: web
+    name: retour-en-france
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: STUDIO_NAME
+        value: "[NOM DU STUDIO]"
+      - key: INSTAGRAM
+        value: "ton_insta"
+      - key: VILLES
+        value: "[VILLE 1],[VILLE 2]"
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: retour-en-france-db
+          property: connectionString
+databases:
+  - name: retour-en-france-db
+    plan: free
