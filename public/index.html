@@ -7,7 +7,7 @@
 <title>Je reviens en France ? Liste d'attente</title>
 <meta name="description" content="Pré-inscription pour un rendez-vous cils & sourcils lors de mon passage en France.">
 <meta property="og:title" content="JE REVIENS EN FRANCE ?">
-<meta property="og:description" content="Liste d'attente pour un rendez-vous cils & sourcils lors de mon prochain passage en France.">
+<meta property="og:description" content="Si t'es chaude pour un rdv, inscris-toi. Assez de monde = je prends mon billet.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -139,11 +139,11 @@
         <span class="tag pink">Liste d'attente</span>
       </div>
       <h1><span class="pinkline"><span class="nw">Je reviens en</span><br><span class="nw">France&nbsp;?</span></span></h1>
-      <p class="lead">Vous souhaitez un rendez-vous lors de mon passage en France&nbsp;? Inscrivez-vous sur la liste d'attente&nbsp;: si la demande est suffisante, je fixe mes dates.</p>
+      <p class="lead">Si t'es chaude pour un rdv, inscris-toi. Assez de monde = je prends mon billet.</p>
     </div>
     <div class="footer">
       <button class="btn" type="button" data-next>Je m'inscris</button>
-      <p class="meta">1 minute · Sans engagement</p>
+      <p class="meta">1 minute · Ce n'est pas une réservation</p>
     </div>
   </section>
 
@@ -151,7 +151,7 @@
   <section class="screen" data-step="1">
     <div class="q-head">
       <span class="tag">Question 1</span>
-      <h2>Quelle prestation vous intéresse&nbsp;?</h2>
+      <h2>Qu'est-ce qui te fait envie&nbsp;?</h2>
       <p class="muted">Plusieurs choix possibles.</p>
     </div>
     <div class="opts" id="prestations" role="group" aria-label="Prestations"></div>
@@ -163,17 +163,17 @@
   <section class="screen" data-step="2">
     <div class="q-head">
       <span class="tag">Question 2</span>
-      <h2 id="villeTitle">Votre ville</h2>
-      <p class="muted" id="villeSub">Pour organiser au mieux mon déplacement.</p>
+      <h2 id="villeTitle">Ta ville</h2>
+      <p class="muted" id="villeSub">Pour savoir où poser mes valises.</p>
     </div>
     <div class="opts" id="villes" role="radiogroup" aria-label="Ville"></div>
     <div class="autre-wrap" id="autreWrap">
       <label class="field" style="margin:0"><span class="hp">Quelle ville ?</span>
-        <input type="text" id="villeAutre" maxlength="60" placeholder="Votre ville" autocomplete="address-level2">
+        <input type="text" id="villeAutre" maxlength="60" placeholder="Ta ville" autocomplete="address-level2">
       </label>
     </div>
-    <div class="sub-label" id="statutLabel">Vous êtes&nbsp;: <span class="star" style="position:relative;width:20px;height:20px" data-star></span></div>
-    <div class="seg" id="statut" role="radiogroup" aria-label="Vous êtes">
+    <div class="sub-label" id="statutLabel">Tu es&nbsp;: <span class="star" style="position:relative;width:20px;height:20px" data-star></span></div>
+    <div class="seg" id="statut" role="radiogroup" aria-label="Tu es">
       <button type="button" role="radio" aria-checked="false" data-v="deja">Déjà cliente</button>
       <button type="button" role="radio" aria-checked="false" data-v="nouvelle">Nouvelle cliente</button>
     </div>
@@ -185,12 +185,12 @@
   <section class="screen" data-step="3">
     <div class="q-head">
       <span class="tag">Question 3</span>
-      <h2>Quelles sont vos disponibilités&nbsp;?</h2>
-      <p class="muted">Vous pouvez cocher les deux.</p>
+      <h2>Tu préfères que je revienne quand&nbsp;?</h2>
+      <p class="muted">Tu peux cocher les deux.</p>
     </div>
     <div class="opts" id="dispos" role="group" aria-label="Disponibilités"></div>
-    <label class="field" style="margin-top:22px"><span>Un message <em>(facultatif)</em></span>
-      <textarea id="message" maxlength="500" placeholder="Ex. : disponible plutôt en fin de mois, une question…"></textarea>
+    <label class="field" style="margin-top:22px"><span>Un petit mot <em>(facultatif)</em></span>
+      <textarea id="message" maxlength="500" placeholder="Ex : dispo surtout fin du mois, ou une question…"></textarea>
     </label>
     <div class="grow"></div>
     <div class="footer"><p class="error" data-error></p><button class="btn" type="button" data-next disabled>Continuer</button></div>
@@ -201,27 +201,27 @@
     <form id="form" novalidate style="display:contents">
       <div class="q-head">
         <span class="tag">Dernière étape</span>
-        <h2>Vos coordonnées</h2>
-        <p class="muted">Pour vous prévenir dès que mes dates sont fixées.</p>
+        <h2>Tes infos</h2>
+        <p class="muted">Pour que je puisse te prévenir.</p>
       </div>
       <label class="field"><span>Prénom</span>
-        <input type="text" id="prenom" maxlength="40" autocomplete="given-name" required placeholder="Votre prénom">
+        <input type="text" id="prenom" maxlength="40" autocomplete="given-name" required placeholder="Ton prénom">
       </label>
       <label class="field"><span>Téléphone / WhatsApp</span>
         <input type="tel" id="telephone" maxlength="30" autocomplete="tel" inputmode="tel" required placeholder="06 12 34 56 78">
       </label>
       <label class="field"><span>Instagram <em>(facultatif)</em></span>
-        <input type="text" id="instagram" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="@votre_compte">
+        <input type="text" id="instagram" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="@ton_pseudo">
       </label>
       <label class="hp" aria-hidden="true">Site web <input type="text" id="website" tabindex="-1" autocomplete="off"></label>
       <label class="consent">
         <input type="checkbox" id="consent" required>
         <span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#1A0A12" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
-        <span class="txt">J'accepte d'être recontactée par <b data-studio>[NOM DU STUDIO]</b> au sujet de son retour en France. Mes données ne sont utilisées qu'à cette fin.</span>
+        <span class="txt">J'accepte d'être recontactée par <b data-studio>[NOM DU STUDIO]</b> au sujet de son retour en France. Mes infos ne servent qu'à ça.</span>
       </label>
-      <p class="small muted" style="margin:12px 0 0 42px"><a href="/confidentialite" style="color:inherit">Utilisation de mes données</a></p>
+      <p class="small muted" style="margin:12px 0 0 42px"><a href="/confidentialite" style="color:inherit">Comment mes infos sont utilisées</a></p>
       <div class="grow"></div>
-      <div class="footer"><p class="error" data-error id="submitError"></p><button class="btn" type="submit" id="submit" disabled>Valider mon inscription</button></div>
+      <div class="footer"><p class="error" data-error id="submitError"></p><button class="btn" type="submit" id="submit" disabled>C'est parti</button></div>
     </form>
   </section>
 
@@ -230,18 +230,18 @@
     <div class="q-head" style="margin-bottom:0">
       <span class="star" style="top:-6px;right:4%;width:40px;height:40px" data-star></span>
       <span class="star" style="top:46px;right:22%;width:18px;height:18px;animation-delay:1.1s" data-star></span>
-      <span class="tag pink">Inscription confirmée</span>
-      <h2 style="margin-top:16px">Merci <span id="thxName"></span>&nbsp;!</h2>
+      <span class="tag pink">Inscrite</span>
+      <h2 style="margin-top:16px">C'est noté, <span id="thxName"></span>&nbsp;!</h2>
     </div>
     <div class="card recap"><dl id="recap"></dl></div>
-    <p class="note">Votre inscription n'est pas une réservation. Je vous recontacte dès que mes dates sont fixées.</p>
+    <p class="note">Ce n'est pas encore une réservation, je te recontacte dès que mes dates sont fixées.</p>
     <div class="actions">
-      <button class="btn" type="button" id="share">Partager à une amie</button>
+      <button class="btn" type="button" id="share">Partager à une copine</button>
       <a class="btn white" id="insta" href="#" target="_blank" rel="noopener"><span>Suivre @<span data-insta>ton_insta</span></span></a>
     </div>
     <div class="links">
       <a href="/confidentialite">Confidentialité</a>
-      <a class="del" id="delLink" href="/supprimer">Supprimer mes données</a>
+      <a class="del" id="delLink" href="/supprimer">Supprimer mes infos</a>
     </div>
   </section>
 </main>
@@ -289,14 +289,14 @@ async function init() {
   $('#prestations').innerHTML = CFG.prestations.map(p => optHtml(p)).join('');
   $('#dispos').innerHTML = CFG.dispos.map(p => optHtml(p)).join('');
   const villes = CFG.villes.map(v => ({ id: v, titre: v }));
-  if (CFG.villeAutre) villes.push({ id: 'Autre', titre: 'Autre', desc: 'Précisez laquelle' });
+  if (CFG.villeAutre) villes.push({ id: 'Autre', titre: 'Autre', desc: 'Dis-moi laquelle' });
   $('#villes').innerHTML = villes.map(v => optHtml(v, 'radio').replace('class="opt"', 'class="opt compact"')).join('');
   if (villes.length === 1) { // une seule ville : déjà sélectionnée
     state.ville = villes[0].id;
     // l'écran 2 ne pose plus que « déjà cliente ou pas »
     $('#villes').style.display = 'none'; $('#statutLabel').style.display = 'none';
-    $('#villeTitle').innerHTML = 'Êtes-vous déjà cliente&nbsp;?';
-    $('#villeSub').textContent = `Les rendez-vous auront lieu à ${villes[0].titre}.`;
+    $('#villeTitle').innerHTML = 'Tu es déjà cliente&nbsp;?';
+    $('#villeSub').textContent = `Les rdv auront lieu à ${villes[0].titre}.`;
     $('#statut').className = 'opts';
     $('#statut').innerHTML = [
       { id: 'deja', titre: 'Déjà cliente' },
@@ -376,16 +376,16 @@ async function submit(e) {
   try {
     const r = await fetch('/api/inscription', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
     const j = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(j.error || 'Une erreur est survenue. Merci de réessayer.');
+    if (!r.ok) throw new Error(j.error || 'Oups, ça n\'a pas marché. Réessaie.');
     saved = { ...body, token: j.token };
     try { localStorage.setItem('inscription_token', j.token); } catch {}
     renderThanks();
     history.pushState({ step: 5 }, '');
     show(5, false);
   } catch (x) {
-    err.textContent = x.message === 'Failed to fetch' ? 'Connexion impossible. Vérifiez votre réseau et réessayez.' : x.message;
+    err.textContent = x.message === 'Failed to fetch' ? 'Pas de connexion. Vérifie ton réseau et réessaie.' : x.message;
   } finally {
-    btn.textContent = 'Valider mon inscription'; validate();
+    btn.textContent = 'C\'est parti'; validate();
   }
 }
 
@@ -394,13 +394,13 @@ function renderThanks() {
   const t = (list, ids) => ids.map(id => list.find(x => x.id === id)?.titre || id).join(', ');
   const ville = saved.ville === 'Autre' ? saved.villeAutre.trim() : saved.ville;
   const rows = [
-    ['Prestations', t(CFG.prestations, saved.prestations)],
-    [CFG.villes.length === 1 && !CFG.villeAutre ? 'Statut' : 'Ville',
+    ['Envie de', t(CFG.prestations, saved.prestations)],
+    [CFG.villes.length === 1 && !CFG.villeAutre ? 'Tu es' : 'Ville',
       `${CFG.villes.length === 1 && !CFG.villeAutre ? '' : ville + ' · '}${saved.statut === 'deja' ? 'Déjà cliente' : 'Nouvelle cliente'}`],
-    ['Disponibilités', t(CFG.dispos, saved.dispos)],
+    ['Dispos', t(CFG.dispos, saved.dispos)],
     ['Contact', saved.telephone.trim()],
   ];
-  if (saved.message.trim()) rows.push(['Votre message', saved.message.trim()]);
+  if (saved.message.trim()) rows.push(['Ton petit mot', saved.message.trim()]);
   $('#recap').innerHTML = rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
   $('#delLink').href = '/supprimer#' + encodeURIComponent(saved.token);
 }
@@ -412,14 +412,14 @@ function toast(msg) {
 
 async function share() {
   const url = location.origin + '/';
-  const data = { title: 'Je reviens en France ?', text: `${CFG.studioName} prévoit un passage en France pour des rendez-vous cils & sourcils. Inscrivez-vous sur la liste d\'attente :`, url };
+  const data = { title: 'Je reviens en France ?', text: `${CFG.studioName} pense à revenir en France pour quelques jours de rdv cils & sourcils. Inscris-toi sur la liste :`, url };
   if (navigator.share) {
     try { await navigator.share(data); return; } catch (e) { if (e.name === 'AbortError') return; }
   }
-  try { await navigator.clipboard.writeText(url); toast('Lien copié'); }
+  try { await navigator.clipboard.writeText(url); toast('Lien copié, envoie-le-lui !'); }
   catch {
     const i = document.createElement('input'); i.value = url; document.body.appendChild(i); i.select();
-    document.execCommand('copy'); i.remove(); toast('Lien copié');
+    document.execCommand('copy'); i.remove(); toast('Lien copié, envoie-le-lui !');
   }
 }
 
