@@ -114,6 +114,11 @@
   .hero h1 .row2 { display: flex; justify-content: flex-end; margin-top: 10px; }
   .hero h1 .b2 { background: var(--pink); transform: rotate(2deg); }
   .hero .lead { max-width: 330px; }
+  .hero.center { justify-content: center; align-items: center; text-align: center; padding: 20px 0; }
+  .hero.center .tag { transform: rotate(-3deg); margin-bottom: 18px; }
+  .hero.center h1.wait { text-transform: none; font-size: clamp(38px, 11vw, 48px); line-height: 1; margin: 0 0 26px; }
+  .hero.center .btn { max-width: 300px; }
+  .hero.center .lead { margin: 20px auto 0; }
   .hero .bubble { margin-top: 26px; display: flex; flex-direction: column; gap: 6px; }
   .meta { margin-top: 14px; text-align: center; font-size: 13.5px; color: var(--muted); }
 
@@ -155,19 +160,15 @@
 
   <!-- 0. Accueil -->
   <section class="screen active" data-step="0">
-    <div class="hero">
+    <div class="hero center">
       <span class="star" style="top:2%;right:6%;width:44px;height:44px" data-star></span>
-      <span class="star" style="top:150px;right:4%;width:20px;height:20px;animation-delay:.9s" data-star></span>
-      <div class="tags">
-        <span class="tag" data-studio>[NOM DU STUDIO]</span>
-        <span class="tag pink">Liste d'attente</span>
-      </div>
+      <span class="star" style="bottom:10%;left:8%;width:20px;height:20px;animation-delay:.9s" data-star></span>
+      <span class="tag" data-studio>[NOM DU STUDIO]</span>
+      <h1 class="wait">Liste d'attente</h1>
+      <button class="btn" type="button" data-next>Je m'inscris</button>
       <p class="lead">Tu aimerais prendre rendez-vous lors de mon prochain passage en France&nbsp;? <span style="white-space:nowrap">Inscris-toi&nbsp;!</span></p>
     </div>
-    <div class="footer">
-      <button class="btn" type="button" data-next>Je m'inscris</button>
-      <p class="meta">1 minute · Ce n'est pas une réservation</p>
-    </div>
+    <p class="meta">1 minute · Ce n'est pas une réservation</p>
   </section>
 
 
