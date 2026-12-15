@@ -50,8 +50,8 @@
     box-shadow: var(--shadow); padding: 16px 16px 16px 20px; cursor: pointer;
     transition: background .15s, color .15s, transform .08s, box-shadow .08s; }
   .opt:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
-  .opt b { display: block; font-family: var(--display); font-weight: 800; font-size: 16px; line-height: 1.15; letter-spacing: -.01em; }
-  .opt small { display: block; font-size: 14px; margin-top: 3px; opacity: .7; }
+  .opt b { display: block; font-family: var(--display); font-weight: 800; font-size: 15px; line-height: 1.15; letter-spacing: -.01em; }
+  .opt small { display: block; font-size: 13.5px; margin-top: 3px; opacity: .7; }
   .tick { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--ink); background: var(--card);
     display: grid; place-items: center; transition: background .15s; }
   .tick svg { width: 15px; height: 15px; opacity: 0; transition: opacity .15s; }
@@ -60,7 +60,7 @@
   .opt[aria-pressed="true"] .tick svg, .opt[aria-checked="true"] .tick svg { opacity: 1; }
   .opt.compact { padding-top: 14px; padding-bottom: 14px; }
 
-  .sub-label { font-family: var(--display); font-weight: 800; font-size: 17px; margin: 26px 0 12px; display: flex; align-items: center; gap: 10px; }
+  .sub-label { font-family: var(--display); font-weight: 800; font-size: 16px; margin: 26px 0 12px; display: flex; align-items: center; gap: 10px; }
   .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .seg button { appearance: none; font: inherit; font-weight: 700; font-size: 15px; color: var(--ink);
     background: var(--card); border: 2px solid var(--ink); border-radius: 999px; padding: 14px 10px;
@@ -92,7 +92,7 @@
   .meta { margin-top: 14px; text-align: center; font-size: 13.5px; color: var(--muted); }
 
   /* Merci */
-  .thanks h2 { font-size: clamp(30px, 9vw, 38px); text-transform: uppercase; }
+  .thanks h2 { font-size: clamp(26px, 7.8vw, 33px); text-transform: uppercase; }
   .recap { margin-top: 22px; padding: 6px 18px; }
   .recap dl { margin: 0; }
   .recap div { padding: 12px 0; border-bottom: 2px dashed rgba(26,10,18,.18); }
@@ -295,11 +295,11 @@ async function init() {
     // l'écran 2 ne pose plus que « déjà cliente ou pas »
     $('#villes').style.display = 'none'; $('#statutLabel').style.display = 'none';
     $('#villeTitle').innerHTML = 'Tu es déjà cliente&nbsp;?';
-    $('#villeSub').textContent = 'Pour que je m\'organise au mieux.';
+    $('#villeSub').textContent = `Les rdv auront lieu à ${villes[0].titre}.`;
     $('#statut').className = 'opts';
     $('#statut').innerHTML = [
-      { id: 'deja', titre: 'Oui, déjà cliente', desc: 'Tu connais déjà mon travail' },
-      { id: 'nouvelle', titre: 'Non, nouvelle cliente', desc: 'Ce sera ta première fois' },
+      { id: 'deja', titre: 'Déjà cliente' },
+      { id: 'nouvelle', titre: 'Nouvelle cliente' },
     ].map(o => optHtml(o, 'radio')).join('');
   }
 
