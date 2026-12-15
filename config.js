@@ -26,5 +26,6 @@ module.exports = {
   dispos: [
     { id: 'semaine', titre: 'En semaine' },
     { id: 'week-end', titre: 'Le week-end' },
+    { id: 'flexible', titre: 'Flexible' },
   ],
 };
