@@ -1,9 +1,11 @@
-# Déploiement Render en un clic (Blueprint) : site + base PostgreSQL
+# Déploiement Render (Blueprint) : site + base PostgreSQL, région Francfort
 services:
   - type: web
     name: retour-en-france
     runtime: node
     plan: free
+    region: frankfurt
+    branch: retour-en-france
     buildCommand: npm install
     startCommand: npm start
     envVars:
@@ -24,3 +26,5 @@ services:
 databases:
   - name: retour-en-france-db
     plan: free
+    region: frankfurt
+    postgresMajorVersion: "17"
