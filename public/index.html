@@ -91,6 +91,9 @@
   .dropdown .tick { width: 20px; height: 20px; border-width: 1.5px; }
   .dropdown .tick svg { width: 11px; height: 11px; }
   .dropdown .opt:active { transform: none; }
+  .dd-hint { margin: 4px 10px 2px; font-size: 13px; color: var(--muted); }
+  .dd-ok { appearance: none; margin: 4px; padding: 8px; border: 1.5px solid var(--ink); border-radius: 999px; background: var(--pink);
+    font: inherit; font-weight: 600; font-size: 14px; color: var(--ink); cursor: pointer; }
 
   /* Case à cocher consentement */
   .consent { display: flex; gap: 14px; align-items: flex-start; cursor: pointer; margin-top: 6px; }
@@ -314,7 +317,7 @@ async function init() {
   $$('[data-studio]').forEach(e => e.textContent = CFG.studioName);
   $$('[data-insta]').forEach(e => e.textContent = CFG.instagram);
   $('#insta').href = `https://instagram.com/${encodeURIComponent(CFG.instagram)}`;
-  $('#prestations').innerHTML = CFG.prestations.map(p => optHtml(p)).join('');
+  $('#prestations').innerHTML = '<p class="dd-hint">Tu peux en choisir plusieurs</p>' + CFG.prestations.map(p => optHtml(p)).join('') + '<button type="button" class="dd-ok">Valider</button>';
   $('#dispos').innerHTML = CFG.dispos.map(p => optHtml(p)).join('');
   const villes = CFG.villes.map(v => ({ id: v, titre: v }));
   if (CFG.villeAutre) villes.push({ id: 'Autre', titre: 'Autre', desc: 'Dis-moi laquelle' });
@@ -350,10 +353,11 @@ async function init() {
     const open = $('#prestations').hidden;
     $('#prestations').hidden = !open; $('#prestaBtn').setAttribute('aria-expanded', open);
   });
-  // Un choix ferme tout de suite le menu (on peut le rouvrir pour en ajouter une autre).
-  $('#prestations').addEventListener('click', e => {
-    if (!e.target.closest('.opt')) return;
-    $('#prestations').hidden = true; $('#prestaBtn').setAttribute('aria-expanded', 'false');
+  // Plusieurs choix possibles : le menu se ferme avec « Valider » ou en touchant à côté.
+  const closePresta = () => { $('#prestations').hidden = true; $('#prestaBtn').setAttribute('aria-expanded', 'false'); };
+  $('#prestations').addEventListener('click', e => { if (e.target.closest('.dd-ok')) closePresta(); });
+  document.addEventListener('click', e => {
+    if (!$('#prestations').hidden && !e.target.closest('#prestations, #prestaBtn')) closePresta();
   });
   $('#back').addEventListener('click', () => history.back());
   $('#form').addEventListener('submit', submit);
