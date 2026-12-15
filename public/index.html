@@ -335,6 +335,11 @@ async function init() {
     const open = $('#prestations').hidden;
     $('#prestations').hidden = !open; $('#prestaBtn').setAttribute('aria-expanded', open);
   });
+  // Un choix ferme tout de suite le menu (on peut le rouvrir pour en ajouter une autre).
+  $('#prestations').addEventListener('click', e => {
+    if (!e.target.closest('.opt')) return;
+    $('#prestations').hidden = true; $('#prestaBtn').setAttribute('aria-expanded', 'false');
+  });
   $('#back').addEventListener('click', () => history.back());
   $('#form').addEventListener('submit', submit);
   $('#share').addEventListener('click', share);
