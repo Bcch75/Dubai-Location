@@ -16,7 +16,7 @@ services:
       - key: INSTAGRAM
         value: "ton_insta"
       - key: VILLES
-        value: "[VILLE 1],[VILLE 2]"
+        value: "Paris"
       - key: ADMIN_PASSWORD
         sync: false
       - key: DATABASE_URL

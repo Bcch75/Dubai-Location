@@ -83,7 +83,7 @@ function validate(b) {
   const prestations = Array.isArray(b.prestations) ? [...new Set(b.prestations.filter(p => prestaIds.has(p)))] : [];
   const dispos = Array.isArray(b.dispos) ? [...new Set(b.dispos.filter(d => dispoIds.has(d)))] : [];
   let ville = clean(b.ville, 60);
-  if (ville === 'Autre') ville = clean(b.villeAutre, 60);
+  if (ville === 'Autre' && config.villeAutre) ville = clean(b.villeAutre, 60);
   else if (!config.villes.includes(ville)) ville = '';
   const statut = ['deja', 'nouvelle'].includes(b.statut) ? b.statut : '';
   const prenom = clean(b.prenom, 40);

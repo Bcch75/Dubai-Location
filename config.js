@@ -9,8 +9,10 @@ module.exports = {
   studioName: env.STUDIO_NAME || '[NOM DU STUDIO]',
   instagram: (env.INSTAGRAM || 'ton_insta').replace(/^@/, ''),
 
-  // Villes proposées (« Autre » est ajouté automatiquement)
-  villes: (env.VILLES || '[VILLE 1],[VILLE 2]').split(',').map(s => s.trim()).filter(Boolean),
+  // Villes proposées
+  villes: (env.VILLES || 'Paris').split(',').map(s => s.trim()).filter(Boolean),
+  // Proposer « Autre » (champ libre) ? Mettre VILLE_AUTRE=oui pour l'activer
+  villeAutre: env.VILLE_AUTRE === 'oui',
 
   // Prestations proposées à l'écran 1  [AJUSTER LA LISTE]
   prestations: [

@@ -9,7 +9,8 @@ Variables d'environnement (ou directement `config.js`) :
 |---|---|
 | `STUDIO_NAME` | `Lash Studio` |
 | `INSTAGRAM` | `lash.studio` (sans @) |
-| `VILLES` | `Paris,Lyon` (« Autre » est ajouté tout seul) |
+| `VILLES` | `Paris` (plusieurs : `Paris,Lyon`) |
+| `VILLE_AUTRE` | `oui` pour proposer « Autre » avec un champ libre |
 | `ADMIN_PASSWORD` | mot de passe de `/admin` (obligatoire, sinon l'admin est désactivé) |
 | `DATABASE_URL` | URL PostgreSQL (en ligne). Sans elle : fichier SQLite local `data/inscriptions.db` |
 | `PGSSL` | `true` si la base est chez un autre hébergeur (URL externe) |

@@ -38,9 +38,7 @@
   .q-head p { margin-top: 10px; }
   .grow { flex: 1; }
   .footer { position: sticky; bottom: 0; padding-top: 18px; margin-top: 8px;
-    padding-bottom: calc(4px + env(safe-area-inset-bottom));
-    background: linear-gradient(to bottom, rgba(255,217,234,0), var(--bg) 40%); }
-  [data-step="0"] .footer { background: none; }
+    padding-bottom: calc(4px + env(safe-area-inset-bottom)); }
   .error { color: #B0003A; font-weight: 700; font-size: 15px; margin: 0 4px 12px; min-height: 0; }
   .error:empty { display: none; }
 
@@ -165,7 +163,7 @@
     <div class="q-head">
       <span class="tag">Question 2</span>
       <h2>Ta ville</h2>
-      <p class="muted">Pour savoir où poser mes valises.</p>
+      <p class="muted" id="villeSub">Pour savoir où poser mes valises.</p>
     </div>
     <div class="opts" id="villes" role="radiogroup" aria-label="Ville"></div>
     <div class="autre-wrap" id="autreWrap">
@@ -289,8 +287,14 @@ async function init() {
   $('#insta').href = `https://instagram.com/${encodeURIComponent(CFG.instagram)}`;
   $('#prestations').innerHTML = CFG.prestations.map(p => optHtml(p)).join('');
   $('#dispos').innerHTML = CFG.dispos.map(p => optHtml(p)).join('');
-  $('#villes').innerHTML = [...CFG.villes.map(v => ({ id: v, titre: v })), { id: 'Autre', titre: 'Autre', desc: 'Dis-moi laquelle' }]
-    .map(v => optHtml(v, 'radio').replace('class="opt"', 'class="opt compact"')).join('');
+  const villes = CFG.villes.map(v => ({ id: v, titre: v }));
+  if (CFG.villeAutre) villes.push({ id: 'Autre', titre: 'Autre', desc: 'Dis-moi laquelle' });
+  $('#villes').innerHTML = villes.map(v => optHtml(v, 'radio').replace('class="opt"', 'class="opt compact"')).join('');
+  if (villes.length === 1) { // une seule ville : déjà sélectionnée
+    state.ville = villes[0].id;
+    $('#villes .opt').setAttribute('aria-checked', 'true');
+    $('#villeSub').textContent = `Les rdv auront lieu à ${villes[0].titre}.`;
+  }
 
   toggleMulti($('#prestations'), 'prestations');
   toggleMulti($('#dispos'), 'dispos');
