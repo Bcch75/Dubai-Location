@@ -26,8 +26,9 @@ body {
 }
 
 /* Taches floues en arrière-plan */
-.blobs { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; background: #fff url(/fond.jpg) center top / cover no-repeat; }
-.blobs .blob { display: none; }
+.blobs { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+body.home .blobs { background: #fff url(/fond.jpg) center top / cover no-repeat; }
+body.home .blobs .blob { display: none; }
 .blob { position: absolute; border-radius: 50%; filter: blur(80px); }
 .blob.b1 { width: 340px; height: 340px; background: var(--blob-pink); top: -110px; right: -120px; opacity: .9; }
 .blob.b2 { width: 300px; height: 300px; background: var(--blob-pink); bottom: -90px; left: -130px; opacity: .75; }
@@ -66,16 +67,16 @@ p { margin: 0; }
 /* Boutons */
 .btn {
   appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  width: 100%; min-height: 48px; padding: 10px 22px;
+  width: 100%; min-height: 40px; padding: 7px 18px;
   background: var(--pink); color: var(--ink);
-  border: 1.5px solid var(--ink); border-radius: 999px; box-shadow: var(--shadow);
-  font-family: var(--display); font-weight: 800; font-size: 15px; letter-spacing: .01em;
+  border: 1.5px solid var(--ink); border-radius: 999px; box-shadow: 0 2px 0 var(--ink);
+  font-family: var(--display); font-weight: 700; font-size: 13px; letter-spacing: .01em;
   text-decoration: none; cursor: pointer; transition: transform .08s, box-shadow .08s, opacity .15s;
 }
-.btn:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 0 0 var(--ink); }
+.btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 0 0 var(--ink); }
 .btn:disabled { opacity: .45; cursor: not-allowed; }
 .btn.white { background: var(--card); }
-.btn.small { min-height: 46px; font-size: 14px; padding: 10px 18px; width: auto; }
+.btn.small { min-height: 38px; font-size: 12.5px; padding: 7px 16px; width: auto; }
 .btn:focus-visible, .opt:focus-visible, .round:focus-visible, .seg button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
 .round {

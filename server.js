@@ -136,11 +136,11 @@ async function main() {
     const p = url.pathname.replace(/\/+$/, '') || '/';
     try {
       // Pages
-      if (req.method === 'GET' && (p === '/' || p === '/index.html')) return sendFile(res, 'index.html');
+      if (req.method === 'GET' && (p === '/' || p === '/index.html')) return sendFile(res, 'index.html', { 'Cache-Control': 'no-cache' });
       if (req.method === 'GET' && p === '/admin') return sendFile(res, 'admin.html', { 'X-Robots-Tag': 'noindex', 'Cache-Control': 'no-store' });
       if (req.method === 'GET' && p === '/supprimer') return sendFile(res, 'supprimer.html', { 'X-Robots-Tag': 'noindex' });
       if (req.method === 'GET' && p === '/confidentialite') return sendFile(res, 'confidentialite.html');
-      if (req.method === 'GET' && /^\/(style\.css|star\.svg|favicon\.svg|fond\.jpg|photo\.jpg)$/.test(p)) return sendFile(res, p.slice(1), { 'Cache-Control': 'public, max-age=3600' });
+      if (req.method === 'GET' && /^\/(style\.css|star\.svg|favicon\.svg|fond\.jpg)$/.test(p)) return sendFile(res, p.slice(1), { 'Cache-Control': 'no-cache' });
       if (req.method === 'GET' && p === '/robots.txt') return send(res, 200, 'User-agent: *\nDisallow: /admin\nDisallow: /supprimer\n', 'text/plain');
 
       // API publique
