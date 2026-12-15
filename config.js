@@ -18,10 +18,10 @@ module.exports = {
   prestations: [
     { id: 'cil-a-cil', titre: 'Extensions cil à cil', desc: 'Naturel, effet mascara' },
     { id: 'volume-russe', titre: 'Volume russe', desc: 'Regard intense' },
-    { id: 'mixte', titre: 'Mixte', desc: 'Le meilleur des deux' },
-    { id: 'remplissage', titre: 'Remplissage', desc: 'On remet tout à niveau' },
+    { id: 'mixte', titre: 'Mixte', desc: 'Entre naturel et volume' },
+    { id: 'remplissage', titre: 'Remplissage', desc: 'Entretien de vos extensions' },
     { id: 'brow-lift', titre: 'Brow lift', desc: 'Sourcils disciplinés' },
-    { id: 'rehaussement', titre: 'Rehaussement de cils', desc: 'Tes cils, en mieux' },
+    { id: 'rehaussement', titre: 'Rehaussement de cils', desc: 'Sublime vos cils naturels' },
   ],
 
   // Disponibilités (écran 3)

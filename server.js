@@ -91,13 +91,13 @@ function validate(b) {
   const telephone_norm = normPhone(telephone);
   const instagram = clean(b.instagram, 40).replace(/^@+/, '').replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/\/.*$/, '');
 
-  if (!prestations.length) errors.push('Choisis au moins une prestation.');
-  if (!ville) errors.push('Indique ta ville.');
-  if (!statut) errors.push('Dis-moi si tu es déjà cliente.');
-  if (!dispos.length) errors.push('Choisis au moins une dispo.');
-  if (!prenom) errors.push('Ton prénom est obligatoire.');
-  if (telephone_norm.length < 9 || telephone_norm.length > 15) errors.push('Ton numéro ne semble pas valide.');
-  if (b.consentement !== true) errors.push('Coche la case pour accepter d\'être recontactée.');
+  if (!prestations.length) errors.push('Merci de choisir au moins une prestation.');
+  if (!ville) errors.push('Merci d\'indiquer votre ville.');
+  if (!statut) errors.push('Merci d\'indiquer si vous êtes déjà cliente.');
+  if (!dispos.length) errors.push('Merci de choisir au moins une disponibilité.');
+  if (!prenom) errors.push('Le prénom est obligatoire.');
+  if (telephone_norm.length < 9 || telephone_norm.length > 15) errors.push('Ce numéro ne semble pas valide.');
+  if (b.consentement !== true) errors.push('Merci d\'accepter d\'être recontactée.');
 
   return {
     errors,
@@ -147,7 +147,7 @@ async function main() {
       if (req.method === 'GET' && p === '/api/config') return send(res, 200, config);
 
       if (req.method === 'POST' && p === '/api/inscription') {
-        if (limited(req, 'ins', 10, 10 * 60 * 1000)) return send(res, 429, { error: 'Trop de tentatives, réessaie dans quelques minutes.' });
+        if (limited(req, 'ins', 10, 10 * 60 * 1000)) return send(res, 429, { error: 'Trop de tentatives. Merci de réessayer dans quelques minutes.' });
         const body = await readJson(req);
         if (body.website) return send(res, 200, { ok: true, token: '' }); // pot de miel anti-robots
         const { errors, data } = validate(body);
@@ -156,7 +156,7 @@ async function main() {
         try {
           await db.insert(data);
         } catch (e) {
-          if (e.duplicate) return send(res, 409, { error: 'Ce numéro est déjà sur la liste. Tu es déjà inscrite, pas besoin de recommencer.' });
+          if (e.duplicate) return send(res, 409, { error: 'Ce numéro est déjà inscrit sur la liste d\'attente.' });
           throw e;
         }
         return send(res, 201, { ok: true, token: data.delete_token });
@@ -204,7 +204,7 @@ async function main() {
       send(res, 404, 'Page introuvable', 'text/plain; charset=utf-8');
     } catch (e) {
       console.error(e);
-      if (!res.headersSent) send(res, 500, { error: 'Oups, petit souci technique. Réessaie dans un instant.' });
+      if (!res.headersSent) send(res, 500, { error: 'Une erreur technique est survenue. Merci de réessayer dans un instant.' });
     }
   });
 
