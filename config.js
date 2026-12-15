@@ -26,8 +26,7 @@ module.exports = {
 
   // Disponibilités (écran 3)
   dispos: [
-    { id: 'semaine', titre: 'En semaine', desc: 'Du lundi au vendredi, en journée' },
-    { id: 'week-end', titre: 'Week-end', desc: 'Samedi ou dimanche' },
-    { id: 'soiree', titre: 'En soirée', desc: 'Après le boulot' },
+    { id: 'semaine', titre: 'En semaine', desc: 'Du lundi au vendredi' },
+    { id: 'week-end', titre: 'Le week-end', desc: 'Samedi ou dimanche' },
   ],
 };
