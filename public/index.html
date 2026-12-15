@@ -81,12 +81,13 @@
   .consent span.txt { font-size: 14.5px; line-height: 1.4; }
 
   /* Accueil */
-  .hero { flex: 1; display: flex; flex-direction: column; justify-content: center; position: relative; padding: 10px 0 20px; }
+  .hero { flex: 1; display: flex; flex-direction: column; justify-content: flex-start; position: relative; padding: 34px 0 20px; }
   .hero .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 26px; }
   .hero .tags .tag:nth-child(2) { transform: rotate(3deg); }
-  .hero h1 { margin-bottom: 22px; }
-  .hero h1 .pinkline { display: inline-block; background: var(--card); border: 2px solid var(--ink); border-radius: 18px;
-    padding: 4px 12px 6px; margin-top: 8px; transform: rotate(-2deg); box-shadow: var(--shadow); }
+  .hero h1 { margin-bottom: 22px; font-size: min(8.4vw, 38px); line-height: 1.05; }
+  .hero h1 .nw { white-space: nowrap; }
+  .hero h1 .pinkline { display: block; background: var(--card); border: 2px solid var(--ink); border-radius: 18px;
+    padding: 12px 16px 14px; margin-top: 4px; transform: rotate(-2deg); box-shadow: var(--shadow); }
   .hero .lead { max-width: 330px; }
   .hero .bubble { margin-top: 26px; display: flex; flex-direction: column; gap: 6px; }
   .meta { margin-top: 14px; text-align: center; font-size: 13.5px; color: var(--muted); }
@@ -137,7 +138,7 @@
         <span class="tag" data-studio>[NOM DU STUDIO]</span>
         <span class="tag pink">Liste d'attente</span>
       </div>
-      <h1>Je reviens<br><span class="pinkline">en France&nbsp;?</span></h1>
+      <h1><span class="pinkline"><span class="nw">Je reviens en</span><br><span class="nw">France&nbsp;?</span></span></h1>
       <p class="lead">Si t'es chaude pour un rdv, inscris-toi. Assez de monde = je prends mon billet.</p>
     </div>
     <div class="footer">
