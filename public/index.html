@@ -205,7 +205,7 @@
     <form id="form" novalidate style="display:contents">
       <div class="q-head">
         <span class="tag">Dernière étape</span>
-        <h2>Tes infos</h2>
+        <h2>Tes informations</h2>
         <p class="muted">Pour que je puisse te prévenir.</p>
       </div>
       <label class="field"><span>Prénom</span>
@@ -387,25 +387,33 @@ async function submit(e) {
   if (!validate()[4]) return;
   const btn = $('#submit'), err = $('#submitError');
   err.textContent = '';
-  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>';
+  btn.disabled = true;
   const body = {
     ...state,
     prenom: $('#prenom').value, telephone: $('#telephone').value, instagram: $('#instagram').value,
     consentement: $('#consent').checked, website: $('#website').value,
   };
+  // Affichage immédiat de « C'est noté », l'enregistrement se fait en arrière-plan.
+  saved = { ...body, token: '' };
+  renderThanks();
+  history.pushState({ step: 5 }, '');
+  show(5, false);
+  const send = () => fetch('/api/inscription', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
   try {
-    const r = await fetch('/api/inscription', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    let r;
+    try { r = await send(); } catch { r = await send(); } // une nouvelle tentative si le réseau coupe
     const j = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(j.error || 'Oups, ça n\'a pas marché. Réessaie.');
-    saved = { ...body, token: j.token };
+    saved.token = j.token;
     try { localStorage.setItem('inscription_token', j.token); } catch {}
-    renderThanks();
-    history.pushState({ step: 5 }, '');
-    show(5, false);
+    $('#delLink').href = '/supprimer#' + encodeURIComponent(j.token);
   } catch (x) {
-    err.textContent = x.message === 'Failed to fetch' ? 'Pas de connexion. Vérifie ton réseau et réessaie.' : x.message;
+    saved = null;
+    history.replaceState({ step: 4 }, '');
+    show(4, true);
+    err.textContent = x.message === 'Failed to fetch' || x.name === 'TypeError' ? 'Pas de connexion. Vérifie ton réseau et réessaie.' : x.message;
   } finally {
-    btn.textContent = 'C\'est parti'; validate();
+    validate();
   }
 }
 
