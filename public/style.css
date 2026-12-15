@@ -8,7 +8,7 @@
   --blob-yellow: #FFF4C2;
   --muted: rgba(26, 10, 18, .62);
   --radius: 22px;
-  --shadow: 0 4px 0 var(--ink);
+  --shadow: 0 3px 0 var(--ink);
   --display: 'Unbounded', system-ui, sans-serif;
   --body: 'DM Sans', system-ui, sans-serif;
 }
@@ -65,10 +65,10 @@ p { margin: 0; }
 /* Boutons */
 .btn {
   appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  width: 100%; min-height: 56px; padding: 14px 26px;
+  width: 100%; min-height: 48px; padding: 10px 22px;
   background: var(--pink); color: var(--ink);
-  border: 2px solid var(--ink); border-radius: 999px; box-shadow: var(--shadow);
-  font-family: var(--display); font-weight: 800; font-size: 16px; letter-spacing: .01em;
+  border: 1.5px solid var(--ink); border-radius: 999px; box-shadow: var(--shadow);
+  font-family: var(--display); font-weight: 800; font-size: 15px; letter-spacing: .01em;
   text-decoration: none; cursor: pointer; transition: transform .08s, box-shadow .08s, opacity .15s;
 }
 .btn:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 0 0 var(--ink); }
@@ -78,8 +78,8 @@ p { margin: 0; }
 .btn:focus-visible, .opt:focus-visible, .round:focus-visible, .seg button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
 .round {
-  width: 46px; height: 46px; flex: none; border-radius: 50%;
-  background: var(--card); border: 2px solid var(--ink); box-shadow: 0 3px 0 var(--ink);
+  width: 40px; height: 40px; flex: none; border-radius: 50%;
+  background: var(--card); border: 1.5px solid var(--ink); box-shadow: 0 2px 0 var(--ink);
   display: grid; place-items: center; cursor: pointer; padding: 0; color: var(--ink);
 }
 .round:active { transform: translateY(3px); box-shadow: none; }
@@ -93,10 +93,10 @@ label.field { display: block; margin-bottom: 16px; }
 label.field > span { display: block; font-weight: 700; margin: 0 0 6px 4px; font-size: 15px; }
 label.field > span em { font-style: normal; font-weight: 500; color: var(--muted); }
 input[type=text], input[type=tel], input[type=password], textarea {
-  width: 100%; font: inherit; font-size: 17px; color: var(--ink);
-  background: var(--card); border: 2px solid var(--ink); border-radius: 18px;
-  padding: 15px 16px; outline: none; box-shadow: 0 3px 0 var(--ink);
+  width: 100%; font: inherit; font-size: 16px; color: var(--ink);
+  background: var(--card); border: 1.5px solid var(--ink); border-radius: 16px;
+  padding: 11px 14px; outline: none; box-shadow: 0 2px 0 var(--ink);
 }
-textarea { resize: none; min-height: 96px; border-radius: 20px; }
+textarea { resize: none; min-height: 78px; border-radius: 16px; }
 input:focus, textarea:focus { box-shadow: 0 3px 0 var(--pink), 0 0 0 3px var(--pink); }
 input::placeholder, textarea::placeholder { color: rgba(26,10,18,.38); }

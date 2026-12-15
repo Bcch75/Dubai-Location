@@ -18,10 +18,10 @@
     padding: calc(14px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom)); position: relative; }
 
   /* En-tête : retour + progression */
-  .top { display: flex; align-items: center; gap: 14px; height: 50px; margin-bottom: 18px; }
+  .top { display: flex; align-items: center; gap: 14px; height: 44px; margin-bottom: 18px; }
   .top.hidden { visibility: hidden; }
   .progress { flex: 1; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
-  .progress i { height: 10px; border-radius: 99px; background: rgba(255,255,255,.75); border: 2px solid var(--ink); }
+  .progress i { height: 8px; border-radius: 99px; background: rgba(255,255,255,.75); border: 1.5px solid var(--ink); }
   .progress i.on { background: var(--pink); }
   .round.ghost { visibility: hidden; }
 
@@ -43,27 +43,27 @@
   .error:empty { display: none; }
 
   /* Options en grandes cartes */
-  .opts { display: grid; gap: 12px; }
+  .opts { display: grid; gap: 10px; }
   .opt { appearance: none; width: 100%; text-align: left; font: inherit; color: var(--ink);
     display: flex; align-items: center; justify-content: space-between; gap: 14px;
-    background: var(--card); border: 2px solid var(--ink); border-radius: var(--radius);
-    box-shadow: var(--shadow); padding: 16px 16px 16px 20px; cursor: pointer;
+    background: var(--card); border: 1.5px solid var(--ink); border-radius: 18px;
+    box-shadow: var(--shadow); padding: 11px 14px 11px 16px; cursor: pointer;
     transition: background .15s, color .15s, transform .08s, box-shadow .08s; }
   .opt:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
-  .opt b { display: block; font-family: var(--display); font-weight: 800; font-size: 15px; line-height: 1.15; letter-spacing: -.01em; }
-  .opt small { display: block; font-size: 13.5px; margin-top: 3px; opacity: .7; }
-  .tick { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--ink); background: var(--card);
+  .opt b { display: block; font-family: var(--display); font-weight: 800; font-size: 14.5px; line-height: 1.15; letter-spacing: -.01em; }
+  .opt small { display: block; font-size: 13px; margin-top: 2px; opacity: .7; }
+  .tick { flex: none; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--card);
     display: grid; place-items: center; transition: background .15s; }
-  .tick svg { width: 15px; height: 15px; opacity: 0; transition: opacity .15s; }
+  .tick svg { width: 13px; height: 13px; opacity: 0; transition: opacity .15s; }
   .opt[aria-pressed="true"], .opt[aria-checked="true"] { background: var(--ink); color: #fff; }
   .opt[aria-pressed="true"] .tick, .opt[aria-checked="true"] .tick { background: var(--pink); border-color: #fff; }
   .opt[aria-pressed="true"] .tick svg, .opt[aria-checked="true"] .tick svg { opacity: 1; }
-  .opt.compact { padding-top: 14px; padding-bottom: 14px; }
+  .opt.compact { padding-top: 12px; padding-bottom: 12px; }
 
   .sub-label { font-family: var(--display); font-weight: 800; font-size: 16px; margin: 26px 0 12px; display: flex; align-items: center; gap: 10px; }
   .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .seg button { appearance: none; font: inherit; font-weight: 700; font-size: 15px; color: var(--ink);
-    background: var(--card); border: 2px solid var(--ink); border-radius: 999px; padding: 14px 10px;
+    background: var(--card); border: 1.5px solid var(--ink); border-radius: 999px; padding: 11px 10px;
     box-shadow: 0 3px 0 var(--ink); cursor: pointer; transition: background .15s, color .15s; }
   .seg button[aria-checked="true"] { background: var(--ink); color: #fff; }
   .autre-wrap { margin-top: 12px; display: none; }
@@ -72,7 +72,7 @@
   /* Case à cocher consentement */
   .consent { display: flex; gap: 14px; align-items: flex-start; cursor: pointer; margin-top: 6px; }
   .consent input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-  .box { flex: none; width: 28px; height: 28px; border-radius: 9px; border: 2px solid var(--ink); background: var(--card);
+  .box { flex: none; width: 24px; height: 24px; border-radius: 8px; border: 1.5px solid var(--ink); background: var(--card);
     display: grid; place-items: center; margin-top: 1px; box-shadow: 0 2px 0 var(--ink); }
   .box svg { width: 15px; height: 15px; opacity: 0; }
   .consent input:checked + .box { background: var(--pink); }
